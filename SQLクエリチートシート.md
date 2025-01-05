@@ -270,8 +270,196 @@ SQLクエリの基本操作から応用までを整理し、効率的なデー�
 - **目的:** 条件に応じて異なる値を返す。
 - **構文:**
   ```sql
-  SELECT [列名], CASE WHEN [条件1] THEN [値1] WHEN [条件2] THEN [値2] ELSE [値3] END AS [新しい列名] FROM [テーブル名];
+  SELECT [列名], 
+         CASE 
+           WHEN [条件1] THEN [値1] 
+           WHEN [条件2] THEN [値2] 
+           ELSE [値3] 
+         END AS [新しい列名]
+  FROM [テーブル名];
   ```
 - **使用例:**
-  給与レベル
+  給与レベルを表示。
+  ```sql
+  SELECT name, 
+         CASE 
+           WHEN salary > 5000 THEN 'High'
+           WHEN salary BETWEEN 3000 AND 5000 THEN 'Medium'
+           ELSE 'Low'
+         END AS salary_level
+  FROM employees;
+  ```
+
+---
+
+### 18. UNION / UNION ALL
+- **目的:** 複数のクエリ結果を結合する。
+- **構文:**
+  ```sql
+  SELECT [列名] FROM [テーブル名1]
+  UNION [ALL]
+  SELECT [列名] FROM [テーブル名2];
+  ```
+- **使用例:**
+  従業員とマネージャーの名前を結合。
+  ```sql
+  SELECT name FROM employees
+  UNION
+  SELECT name FROM managers;
+  ```
+
+---
+
+### 19. LIMIT / OFFSET
+- **目的:** 結果セットの取得件数や開始位置を制限する。
+- **構文:**
+  ```sql
+  SELECT [列名] FROM [テーブル名] LIMIT [件数] OFFSET [開始位置];
+  ```
+- **使用例:**
+  20件目から10件を取得。
+  ```sql
+  SELECT * FROM employees LIMIT 10 OFFSET 20;
+  ```
+
+---
+
+### 20. COALESCE関数
+- **目的:** NULL値をデフォルト値で置き換える。
+- **構文:**
+  ```sql
+  SELECT COALESCE([列名], [デフォルト値]) FROM [テーブル名];
+  ```
+- **使用例:**
+  部署が未設定の従業員に'Default'を表示。
+  ```sql
+  SELECT name, COALESCE(department, 'Default') AS department
+  FROM employees;
+  ```
+
+---
+
+### 21. ALTER TABLE
+- **目的:** 既存のテーブルを変更する（列の追加、削除、変更など）。
+- **構文:**
+  ```sql
+  ALTER TABLE [テーブル名] ADD COLUMN [列名] [データ型];
+  ```
+- **使用例:**
+  従業員テーブルに電話番号列を追加。
+  ```sql
+  ALTER TABLE employees ADD COLUMN phone_number VARCHAR(15);
+  ```
+
+---
+
+### 22. TRUNCATE TABLE
+- **目的:** テーブルの全データを高速に削除する（ログを残さない）。
+- **構文:**
+  ```sql
+  TRUNCATE TABLE [テーブル名];
+  ```
+- **使用例:**
+  従業員テーブルを初期化。
+  ```sql
+  TRUNCATE TABLE employees;
+  ```
+
+---
+
+### 23. WITH句 (共通テーブル式, CTE)
+- **目的:** 再利用可能なクエリを一時的に定義する。
+- **構文:**
+  ```sql
+  WITH [名前] AS ([クエリ])
+  SELECT [列名] FROM [名前];
+  ```
+- **使用例:**
+  部署ごとの従業員数を計算。
+  ```sql
+  WITH EmployeeCount AS (
+    SELECT department, COUNT(*) AS count
+    FROM employees
+    GROUP BY department
+  )
+  SELECT * FROM EmployeeCount WHERE count > 5;
+  ```
+
+---
+
+### 24. WINDOW関数
+- **目的:** ウィンドウ関数を使ってデータを集計する。
+- **構文:**
+  ```sql
+  SELECT [列名], [ウィンドウ関数] OVER ([ウィンドウ定義]) AS [新しい列名]
+  FROM [テーブル名];
+  ```
+- **使用例:**
+  各従業員の給与順位を計算。
+  ```sql
+  SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS rank
+  FROM employees;
+  ```
+
+---
+
+### 25. IN / NOT IN句
+- **目的:** 指定した値のリストに一致するかを確認する。
+- **構文:**
+  ```sql
+  SELECT [列名] FROM [テーブル名] WHERE [列名] IN ([値1], [値2], ...);
+  ```
+- **使用例:**
+  特定の部署IDを持つ従業員を取得。
+  ```sql
+  SELECT name FROM employees WHERE department_id IN (1, 2, 3);
+  ```
+
+---
+
+### 26. JSON関数
+- **目的:** JSONデータの操作。
+- **構文:**
+  ```sql
+  SELECT json_extract([列名], '[JSONパス]') FROM [テーブル名];
+  ```
+- **使用例:**
+  JSON列から特定の値を取得。
+  ```sql
+  SELECT json_extract(data, '$.name') AS name
+  FROM employees;
+  ```
+
+---
+
+### 27. FULL OUTER JOIN
+- **目的:** 両方のテーブルに存在するすべてのデータを取得。
+- **構文:**
+  ```sql
+  SELECT [列名] FROM [テーブル1] FULL OUTER JOIN [テーブル2] ON [条件];
+  ```
+- **使用例:**
+  従業員と部署情報を完全結合。
+  ```sql
+  SELECT e.name, d.department_name 
+  FROM employees e
+  FULL OUTER JOIN departments d
+  ON e.department_id = d.id;
+  ```
+
+---
+
+### 28. INDEXの作成
+- **目的:** クエリのパフォーマンスを向上させるためのインデックス作成。
+- **構文:**
+  ```sql
+  CREATE INDEX [インデックス名] ON [テーブル名] ([列名]);
+  ```
+- **使用例:**
+  従業員名の検索を高速化するインデックスを作成。
+  ```sql
+  CREATE INDEX idx_employee_name ON employees (name);
+  ```
+
+---
 
