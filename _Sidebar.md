@@ -12,9 +12,9 @@
 - [Javaのバージョン一覧と概要](Javaのバージョン一覧と概要)
 - [Javaの設計思想と特徴](Javaの設計思想と特徴)
 - [Javaフレームワーク一覧と概要](Javaフレームワーク一覧と概要)
-- [Spring Bootの特徴と使い方](Spring-Bootの特徴と使い方)
+- [SpringBootの特徴と使い方](Spring-Bootの特徴と使い方)
 - [Strutsの特徴と使い方](Strutsの特徴と使い方)
-- [Spring BootとStrutsの比較](Spring-BootとStrutsの比較)
+- [SpringBootとStrutsの比較](Spring-BootとStrutsの比較)
 
 ## 正規表現とスクリプト
 - [正規表現チートシート](正規表現チートシート)
