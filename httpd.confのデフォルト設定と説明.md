@@ -45,6 +45,54 @@ DocumentRoot "/var/www/html"
 # - mod_proxy: プロキシとして動作させるために必要です。
 LoadModule rewrite_module modules/mod_rewrite.so
 LoadModule proxy_module modules/mod_proxy.so
+
+# リライトとリダイレクトの設定
+# mod_rewriteを使ってURLの書き換えやリダイレクトを設定する例。
+
+# 基本的なリライト設定例
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. 特定のパスを別のパスにリダイレクト
+    # /old-page にアクセスがあれば /new-page にリダイレクトします。
+    RewriteRule ^/old-page$ /new-page [R=301,L]
+
+    # 2. HTTPSへの強制リダイレクト
+    # http://example.com を https://example.com にリダイレクトします。
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # 3. 特定の拡張子を持つファイルを他のディレクトリにリライト
+    # /images/sample.jpg を /static/images/sample.jpg にリライト。
+    RewriteRule ^/images/(.*) /static/images/$1 [L]
+
+    # 4. クエリパラメータを使った条件付きリライト
+    # URLに ?key=value が含まれる場合、/special-page にリダイレクト。
+    RewriteCond %{QUERY_STRING} key=value
+    RewriteRule ^ /special-page [L]
+
+    # 5. デフォルトのindexページを変更
+    # / にアクセスした場合、/homepage.html にリライト。
+    RewriteRule ^/$ /homepage.html [L]
+</IfModule>
+
+# Redirectディレクティブを使った単純なリダイレクト例
+# 特定のURLを別のURLにリダイレクトします。
+Redirect 301 /old-static-page.html /new-static-page.html
+
+# 仮想ホスト内でのリライト例
+<VirtualHost *:80>
+    ServerName www.example.com
+    DocumentRoot "/var/www/example"
+
+    <IfModule mod_rewrite.c>
+        RewriteEngine On
+
+        # wwwありからwwwなしへのリダイレクト
+        RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+        RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+    </IfModule>
+</VirtualHost>
 ```
 
 ---
@@ -91,11 +139,22 @@ LoadModule proxy_module modules/mod_proxy.so
   - 例: `mod_rewrite` はURLのリライト機能を提供。
   - `mod_proxy` はプロキシとして動作可能にします。
 
+### 7. **リライト設定**
+- **RewriteRule**:
+  - URLの書き換えルールを指定します。
+  - [L]: ルールが一致した場合、それ以降のルールを無視します。
+  - [R=301]: 301リダイレクト（恒久的リダイレクト）を指定します。
+- **RewriteCond**:
+  - 条件を指定し、特定条件下でのみリライトを適用します。
+  - 例: HTTPSが無効の場合や特定のクエリパラメータが存在する場合。
+
 ---
 
 ## チートシート活用例
 - **設定確認**:
   - サーバーの動作やモジュールの有効化を確認する。
+- **リダイレクトの適用**:
+  - HTTPからHTTPSへのリダイレクトや、特定のパスの移動を簡単に設定可能。
 - **トラブルシューティング**:
   - ログ設定を見直し、エラーログで問題箇所を特定。
 - **アクセス制御**:
@@ -103,5 +162,4 @@ LoadModule proxy_module modules/mod_proxy.so
 
 ---
 
-不明点や追加の説明が必要な場合はご連絡ください！
 
