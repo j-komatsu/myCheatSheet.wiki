@@ -51,6 +51,8 @@ LoadModule proxy_module modules/mod_proxy.so
 
 # 基本的なリライト設定例
 <IfModule mod_rewrite.c>
+    # リライトエンジンを有効化
+    # RewriteEngine: デフォルトでは無効化されています。リライトを使用するには "On" を指定してください。
     RewriteEngine On
 
     # 1. 特定のパスを別のパスにリダイレクト
