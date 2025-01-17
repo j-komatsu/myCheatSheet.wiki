@@ -291,3 +291,180 @@ components:
           format: email
           example: john.doe@example.com
 ```
+
+
+# Swagger YAML 記述コマンドと説明
+
+以下は、Swagger (OpenAPI 3.0) における YAML 記述コマンドとその説明を洗い出したものです。
+それぞれのコマンドは Swagger YAML ファイルの特定のセクションや目的に対応しています。
+
+---
+
+## **基本コマンド**
+
+### `openapi`
+- **概要**: OpenAPI仕様のバージョンを指定します。
+- **例**:
+  ```yaml
+  openapi: 3.0.0
+  ```
+
+### `info`
+- **概要**: APIの基本情報を記述します（タイトル、バージョン、説明など）。
+- **例**:
+  ```yaml
+  info:
+    title: サンプルREST API
+    version: 1.0.0
+    description: Swaggerドキュメントを用いたサンプルREST API
+  ```
+
+### `servers`
+- **概要**: 利用可能なサーバーのリストを記述します。
+- **例**:
+  ```yaml
+  servers:
+    - url: https://api.example.com/v1
+      description: 本番環境
+    - url: https://staging.example.com/v1
+      description: ステージング環境
+  ```
+
+---
+
+## **Paths 定義**
+
+### `paths`
+- **概要**: APIエンドポイントとその操作（HTTPメソッド）を定義します。
+- **例**:
+  ```yaml
+  paths:
+    /users:
+      get:
+        summary: ユーザー一覧を取得
+        description: 全てのユーザー情報を取得します
+        responses:
+          '200':
+            description: 正常なレスポンス
+            content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/User'
+  ```
+
+### `parameters`
+- **概要**: パスやクエリ文字列のパラメータを定義します。
+- **例**:
+  ```yaml
+  parameters:
+    - in: path
+      name: userId
+      required: true
+      schema:
+        type: integer
+      description: 取得するユーザーのID
+  ```
+
+### `requestBody`
+- **概要**: リクエストの本文を記述します。
+- **例**:
+  ```yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/User'
+  ```
+
+### `responses`
+- **概要**: APIのレスポンスを記述します（HTTPステータスコード別）。
+- **例**:
+  ```yaml
+  responses:
+    '200':
+      description: 正常なレスポンス
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/User'
+  ```
+
+---
+
+## **Components 定義**
+
+### `components`
+- **概要**: 再利用可能なスキーマやパラメータ、セキュリティ定義を記述します。
+- **例**:
+  ```yaml
+  components:
+    schemas:
+      User:
+        type: object
+        required:
+          - id
+          - name
+        properties:
+          id:
+            type: integer
+            example: 1
+          name:
+            type: string
+            example: John Doe
+          email:
+            type: string
+            format: email
+            example: john.doe@example.com
+  ```
+
+---
+
+## **認証設定**
+
+### `security`
+- **概要**: APIの認証要件を記述します。
+- **例**:
+  ```yaml
+  security:
+    - bearerAuth: []
+  ```
+
+### `securitySchemes`
+- **概要**: 認証スキーム（例：JWT）を記述します。
+- **例**:
+  ```yaml
+  components:
+    securitySchemes:
+      bearerAuth:
+        type: http
+        scheme: bearer
+        bearerFormat: JWT
+  ```
+
+---
+
+## **データ例 (Examples)**
+
+### `examples`
+- **概要**: リクエストやレスポンスの例を記述します。
+- **例**:
+  ```yaml
+  examples:
+    example-1:
+      summary: サンプルデータ
+      value:
+        - id: 1
+          name: John Doe
+          email: john.doe@example.com
+        - id: 2
+          name: Jane Doe
+          email: jane.doe@example.com
+  ```
+
+---
+
