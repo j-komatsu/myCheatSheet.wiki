@@ -21,6 +21,11 @@ def generate_index(base_path, keywords):
     # デバッグ出力: ファイル生成場所を確認
     print(f"Generating INDEX.md at: {output_path}")
 
+    # ベースパスが存在するか確認
+    if not os.path.exists(base_path):
+        print(f"Error: Base path does not exist: {base_path}")
+        exit(1)
+
     for file in os.listdir(base_path):
         if file.endswith(".md"):
             title = file.replace(".md", "")
@@ -51,5 +56,6 @@ if __name__ == "__main__":
         exit(1)
 
     keywords = load_keywords(keywords_file)
+
     # インデックス生成
     generate_index(base_path, keywords)
