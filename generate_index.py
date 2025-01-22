@@ -42,7 +42,7 @@ def generate_index(base_path, keywords):
 if __name__ == "__main__":
     # 現在のスクリプトディレクトリを取得
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    base_path = os.path.join(script_dir, "wiki")  # 出力先ディレクトリ
+    base_path = script_dir  # 出力先ディレクトリをスクリプト実行ディレクトリに設定
     keywords_file = os.path.join(script_dir, "keywords.json")  # キーワード辞書ファイルの絶対パス
 
     # デバッグ出力: 実行ディレクトリと参照するファイルのパスを確認
