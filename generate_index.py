@@ -1,19 +1,19 @@
 import json
 import os
 
-# ƒL[ƒ[ƒh«‘‚Ì“Ç‚İ‚İ
+# ã‚­ãƒ¼ãƒ¯ãƒ¼ãƒ‰è¾æ›¸ã®èª­ã¿è¾¼ã¿
 def load_keywords(file_path):
     with open(file_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
-# ƒJƒeƒSƒ‰ƒCƒYŠÖ”
+# ã‚«ãƒ†ã‚´ãƒ©ã‚¤ã‚ºé–¢æ•°
 def categorize(title, keywords):
     for category, words in keywords.items():
         if any(word.lower() in title.lower() for word in words):
             return category
-    return "‚»‚Ì‘¼"
+    return "ãã®ä»–"
 
-# ƒCƒ“ƒfƒbƒNƒX¶¬
+# ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ç”Ÿæˆ
 def generate_index(base_path, keywords):
     index = {}
     for file in os.listdir(base_path):
