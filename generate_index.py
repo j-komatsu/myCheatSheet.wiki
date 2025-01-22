@@ -35,15 +35,21 @@ def generate_index(base_path, keywords):
 
 # メイン処理（スクリプトのテスト実行用）
 if __name__ == "__main__":
-    # 必要に応じて修正
-    base_path = "wiki"  # 出力先ディレクトリ
-    keywords_file = "keywords.json"  # キーワード辞書ファイルのパス
+    # 現在のスクリプトディレクトリを取得
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    base_path = os.path.join(script_dir, "wiki")  # 出力先ディレクトリ
+    keywords_file = os.path.join(script_dir, "keywords.json")  # キーワード辞書ファイルの絶対パス
 
-    # デバッグ出力: 入力ディレクトリとキーワード辞書を確認
+    # デバッグ出力: 実行ディレクトリと参照するファイルのパスを確認
+    print(f"Script directory: {script_dir}")
     print(f"Base path: {base_path}")
     print(f"Keywords file: {keywords_file}")
 
     # キーワード辞書をロード
+    if not os.path.exists(keywords_file):
+        print(f"Error: Keywords file not found at {keywords_file}")
+        exit(1)
+
     keywords = load_keywords(keywords_file)
     # インデックス生成
     generate_index(base_path, keywords)
