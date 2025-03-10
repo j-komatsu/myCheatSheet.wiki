@@ -80,4 +80,4 @@
 - [経営・戦略用語集](経営・戦略用語集)
 - [財務・会計用語集](財務・会計用語集)
 
-# Update Trigger Mon Mar 10 09:13:24 UTC 2025
+# Update Trigger Mon Mar 10 09:14:11 UTC 2025
