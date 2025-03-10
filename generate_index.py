@@ -1,86 +1,60 @@
 import os
 import json
 
-def load_keywords(file_path):
-    """キーワード分類用のJSONファイルを読み込む"""
-    if not os.path.exists(file_path):
-        return {}
-    with open(file_path, "r", encoding="utf-8") as f:
+# キーワードリストをロード
+def load_keywords(filename):
+    with open(filename, "r", encoding="utf-8") as f:
         return json.load(f)
 
-def categorize_pages(base_path, keywords):
-    """ページをカテゴリごとに分類する"""
-    categorized = {key: [] for key in keywords.keys()}
-    categorized["その他"] = []
-    
-    for file in os.listdir(base_path):
-        if file.endswith(".md") and file != "INDEX.md":  # INDEX.md を除外
-            page_name = os.path.splitext(file)[0]
-            page_name_lower = page_name.lower()
-            categorized_flag = False
-            
-            for category, words in keywords.items():
-                if any(word.lower() in page_name_lower for word in words):  # 大文字小文字を無視して比較
-                    categorized[category].append(page_name)
-                    categorized_flag = True
-                    break
-            
-            if not categorized_flag:
-                categorized["その他"].append(page_name)
-    
-    return categorized
+# Wiki フォルダ内の .md ファイルをリストアップ
+def list_wiki_files(wiki_path):
+    return [f for f in os.listdir(wiki_path) if f.endswith(".md")]
 
-def generate_index_md(categorized_pages, output_path):
-    """INDEX.md を生成する"""
+# カテゴリごとにファイルを振り分ける
+def categorize_files(wiki_files, keywords):
+    categorized = {category: [] for category in keywords}
+    uncategorized = []
 
-    # 既存の INDEX.md を削除
-    if os.path.exists(output_path):
-        print(f"既存の INDEX.md を削除: {output_path}")
-        os.remove(output_path)
+    for file in wiki_files:
+        matched = False
+        for category, words in keywords.items():
+            if any(word.lower() in file.lower() for word in words):
+                categorized[category].append(file)
+                matched = True
+                break
+        if not matched:
+            uncategorized.append(file)
 
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write("# INDEX\n\n")
-        for category, pages in categorized_pages.items():
-            if pages:
-                f.write(f"## {category}\n\n")
-                for page in sorted(pages):
-                    f.write(f"- [{page}]({page.replace(' ', '%20')})\n")
+    return categorized, uncategorized
+
+# INDEX.md を作成
+def generate_index(categorized_files, uncategorized, index_md_path):
+    with open(index_md_path, "w", encoding="utf-8") as f:
+        f.write("# 📌 Wiki Index\n\n")
+
+        for category, files in categorized_files.items():
+            if files:
+                f.write(f"## {category}\n")
+                for file in sorted(files):
+                    f.write(f"- [{file}](./{file})\n")
                 f.write("\n")
 
-    print(f"INDEX.md の生成完了: {output_path}")
+        if uncategorized:
+            f.write("## 未分類\n")
+            for file in sorted(uncategorized):
+                f.write(f"- [{file}](./{file})\n")
+            f.write("\n")
 
+# メイン処理
 def main():
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    wiki_path = script_dir  # スクリプトが実行されるディレクトリが `wiki/`
+    wiki_path = os.path.dirname(os.path.abspath(__file__))
+    keywords_file = os.path.join(wiki_path, "keywords.json")
     index_md_path = os.path.join(wiki_path, "INDEX.md")
-    keywords_file = os.path.join(wiki_path, "keywords.json")  # 🔹 keywords.json のパスを明示
-
-    print(f"script_dir: {script_dir}")
-    print(f"wiki_path: {wiki_path}")
-    print(f"index_md_path: {index_md_path}")
-    print(f"keywords_file: {keywords_file}")
-
-    if not os.path.exists(wiki_path):
-        print(f"エラー: 指定されたwikiフォルダが見つかりません: {wiki_path}")
-        exit(1)
-
-    if not os.path.exists(keywords_file):
-        print(f"エラー: keywords.json が見つかりません: {keywords_file}")
-        exit(1)
 
     keywords = load_keywords(keywords_file)
-    categorized_pages = categorize_pages(wiki_path, keywords)
-    generate_index_md(categorized_pages, index_md_path)
-
-    # `INDEX.md` の確認
-    if os.path.exists(index_md_path):
-        print(f"INDEX.md の生成に成功: {index_md_path}")
-        os.system(f"ls -l {index_md_path}")
-        os.system(f"cat {index_md_path}")  # ファイルの中身を出力
-    else:
-        print("エラー: INDEX.md が生成されていません")
-
-    print("INDEX.md の更新が完了しました。")
+    wiki_files = list_wiki_files(wiki_path)
+    categorized_files, uncategorized = categorize_files(wiki_files, keywords)
+    generate_index(categorized_files, uncategorized, index_md_path)
 
 if __name__ == "__main__":
     main()

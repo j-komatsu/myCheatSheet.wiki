@@ -23,5 +23,15 @@
     "プロジェクト管理・アジャイル": ["スクラム", "カンバン", "ウォーターフォール", "プロダクトマネージャー", "JIRA", "Redmine", "Trello", "Notion"],
     "監視・ロギング・パフォーマンス最適化": ["Prometheus", "Grafana", "New Relic", "Datadog", "ELKスタック", "Sentry", "OpenTelemetry"],
     "ITマネジメント・ビジネス": ["ITIL", "DevOps", "SRE", "SaaS", "PaaS", "B2B", "B2C", "DX", "カスタマーサクセス"],
+    "Git & バージョン管理": ["Git", "branch", "commit", "push", "merge", "rebase", "clone", "pull", "fetch", "tag", "checkout", "log", "diff", "stash", "reset", "cherry-pick", "GitHub Actions", "GitLab"],
+    "Linux & シェルスクリプト": ["Linux", "shell", "bash", "command", "cron", "chmod", "chown", "grep", "awk", "sed", "find", "systemctl", "service", "ps", "top", "kill", "nohup", "iptables", "netstat"],
+    "クラウド & インフラ": ["クラウド", "AWS", "Azure", "GCP", "コンテナ", "Nginx", "Apache", "ロードバランサ", "プロキシ", "DNS", "SSL", "TLS", "ファイアウォール"],
+    "開発フレームワーク & プログラミング": ["Spring Boot", "Struts", "Django", "Flask", "Rails", "Express", "Java", "Python", "JavaScript", "Kotlin", "C#", "Go", "Rust", "TypeScript"],
+    "CI/CD & DevOps": ["Jenkins", "GitHub Actions", "GitLab CI", "ArgoCD", "Spinnaker", "CircleCI", "CodePipeline", "Terraform", "Ansible"],
+    "データベース & クエリ": ["SQL", "MySQL", "PostgreSQL", "SQL Server", "Oracle", "SQLite", "MongoDB", "Redis", "DynamoDB", "Firestore", "ER図", "データスキーマ"],
+    "API & Web技術": ["REST API", "GraphQL", "gRPC", "WebSocket", "Swagger", "OpenAPI", "OAuth2", "JWT", "CORS", "Cookie", "ブラウザフロー"],
+    "マネジメント & プロジェクト管理": ["スクラム", "カンバン", "ウォーターフォール", "JIRA", "Redmine", "Trello", "Notion", "PM", "PL", "システムエンジニア", "プロダクトマネージャー"],
+    "ビジネス・マーケティング": ["ITビジネス", "デジタル戦略", "マーケティング", "カスタマーサクセス", "財務", "会計", "組織管理", "人事"],
+    "正規表現 & テキスト処理": ["正規表現", "マークダウン", "プロンプトエンジニアリング", "文字列処理"],
     "その他": []
 }
