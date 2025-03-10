@@ -10,7 +10,7 @@ on:
   repository_dispatch:
     types: [wiki-update]  # GitHub API でこのイベントを発火させる
   schedule:
-    - cron: '0 0 * * *'  # 毎日深夜に実行
+    - cron: '*/1 * * * *'  # 毎日深夜に実行
   workflow_dispatch:  # 手動実行用
 
 jobs:
