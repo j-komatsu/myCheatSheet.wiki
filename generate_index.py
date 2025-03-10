@@ -51,15 +51,21 @@ def generate_index_md(categorized_pages, output_path):
 
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    wiki_path = script_dir  # スクリプトが実行されるディレクトリがそのまま `wiki/` になる
+    wiki_path = script_dir  # スクリプトが実行されるディレクトリが `wiki/`
     index_md_path = os.path.join(wiki_path, "INDEX.md")
+    keywords_file = os.path.join(wiki_path, "keywords.json")  # 🔹 keywords.json のパスを明示
 
     print(f"script_dir: {script_dir}")
     print(f"wiki_path: {wiki_path}")
     print(f"index_md_path: {index_md_path}")
+    print(f"keywords_file: {keywords_file}")
 
     if not os.path.exists(wiki_path):
         print(f"エラー: 指定されたwikiフォルダが見つかりません: {wiki_path}")
+        exit(1)
+
+    if not os.path.exists(keywords_file):
+        print(f"エラー: keywords.json が見つかりません: {keywords_file}")
         exit(1)
 
     keywords = load_keywords(keywords_file)
