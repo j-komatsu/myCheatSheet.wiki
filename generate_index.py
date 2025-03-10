@@ -9,17 +9,18 @@ def load_keywords(file_path):
         return json.load(f)
 
 def categorize_pages(base_path, keywords):
-    """ページを分類し、カテゴリごとにリストを作成する"""
+    """ページをカテゴリごとに分類する"""
     categorized = {key: [] for key in keywords.keys()}
     categorized["その他"] = []
     
     for file in os.listdir(base_path):
-        if file.endswith(".md") and file != "Home.md":
+        if file.endswith(".md") and file != "INDEX.md":  # INDEX.md を除外
             page_name = os.path.splitext(file)[0]
+            page_name_lower = page_name.lower()
             categorized_flag = False
             
             for category, words in keywords.items():
-                if any(word in page_name for word in words):
+                if any(word.lower() in page_name_lower for word in words):  # 大文字小文字を無視して比較
                     categorized[category].append(page_name)
                     categorized_flag = True
                     break
@@ -35,7 +36,7 @@ def generate_index_md(categorized_pages, output_path):
         f.write("# INDEX\n\n")
         for category, pages in categorized_pages.items():
             if pages:
-                f.write(f"## {category}\n")
+                f.write(f"## {category}\n\n")
                 for page in sorted(pages):
                     f.write(f"- [{page}]({page.replace(' ', '%20')})\n")
                 f.write("\n")
