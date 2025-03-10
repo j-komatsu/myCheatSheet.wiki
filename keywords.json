@@ -22,6 +22,6 @@
     "バックエンド技術": ["Node.js", "Spring Boot", "Django", "FastAPI", "Express.js", "Rails", "ASP.NET Core", "PHP", "Go", "Rust"],
     "プロジェクト管理・アジャイル": ["スクラム", "カンバン", "ウォーターフォール", "プロダクトマネージャー", "JIRA", "Redmine", "Trello", "Notion"],
     "監視・ロギング・パフォーマンス最適化": ["Prometheus", "Grafana", "New Relic", "Datadog", "ELKスタック", "Sentry", "OpenTelemetry"],
-    "ITマネジメント・ビジネス": ["ITIL", "DevOps", "SRE", "SaaS", "PaaS", "B2B", "B2C", "DX", "カスタマーサクセス"]
+    "ITマネジメント・ビジネス": ["ITIL", "DevOps", "SRE", "SaaS", "PaaS", "B2B", "B2C", "DX", "カスタマーサクセス"],
     "その他": []
 }
