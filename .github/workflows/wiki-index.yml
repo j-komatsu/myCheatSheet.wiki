@@ -3,7 +3,10 @@ name: Update Wiki Index
 on:
   push:
     branches:
-      - master  # Wikiリポジトリのmasterブランチへのpushを監視
+      - master
+    paths:
+      - '**.md'  # .md ファイルの変更を監視
+      - 'wiki/**'  # `wiki` フォルダ内の変更を監視
   repository_dispatch:
     types: [wiki-update]  # GitHub API でこのイベントを発火させる
   schedule:
