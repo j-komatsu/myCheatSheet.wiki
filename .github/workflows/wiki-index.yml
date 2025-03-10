@@ -3,7 +3,9 @@ name: Update Wiki Index
 on:
   push:
     branches:
-      - master
+      - master  # Wikiリポジトリのmasterブランチへのpushを監視
+  repository_dispatch:
+    types: [wiki-update]  # GitHub API でこのイベントを発火させる
   schedule:
     - cron: '0 0 * * *'  # 毎日深夜に実行
   workflow_dispatch:  # 手動実行用
