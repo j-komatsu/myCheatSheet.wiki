@@ -16,14 +16,15 @@ def categorize_files(wiki_files, keywords):
     uncategorized = []
 
     for file in wiki_files:
+        file_name = file.replace(".md", "")  # .md を削除
         matched = False
         for category, words in keywords.items():
-            if any(word.lower() in file.lower() for word in words):
-                categorized[category].append(file)
+            if any(word.lower() in file_name.lower() for word in words):
+                categorized[category].append(file_name)
                 matched = True
                 break
         if not matched:
-            uncategorized.append(file)
+            uncategorized.append(file_name)
 
     return categorized, uncategorized
 
@@ -36,13 +37,13 @@ def generate_index(categorized_files, uncategorized, index_md_path):
             if files:
                 f.write(f"## {category}\n")
                 for file in sorted(files):
-                    f.write(f"- [{file}](./{file})\n")
+                    f.write(f"- [{file}](./{file})\n")  # .md を削除した名前を使用
                 f.write("\n")
 
         if uncategorized:
             f.write("## 未分類\n")
             for file in sorted(uncategorized):
-                f.write(f"- [{file}](./{file})\n")
+                f.write(f"- [{file}](./{file})\n")  # .md を削除した名前を使用
             f.write("\n")
 
 # メイン処理
