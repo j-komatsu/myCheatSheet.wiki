@@ -23,6 +23,7 @@
 - [Mermaid.js-ユースケース-チートシート](./Mermaid.js-ユースケース-チートシート)
 - [SpringBootとStrutsの比較](./SpringBootとStrutsの比較)
 - [SpringBootの特徴と使い方](./SpringBootの特徴と使い方)
+- [Springのレイヤー構造について](./Springのレイヤー構造について)
 - [Springアプリケーションのデプロイ手順](./Springアプリケーションのデプロイ手順)
 - [Strutsの特徴と使い方](./Strutsの特徴と使い方)
 - [Swagger-(OpenAPI-3.0)-チートシート](./Swagger-(OpenAPI-3.0)-チートシート)
@@ -35,6 +36,7 @@
 
 ## ネットワーク
 - [HTTPステータスコードチートシート](./HTTPステータスコードチートシート)
+- [VPNとは](./VPNとは)
 - [httpd.confのデフォルト設定と説明](./httpd.confのデフォルト設定と説明)
 
 ## クラウドサービス
@@ -45,6 +47,9 @@
 
 ## API・Web開発
 - [WebSocket技術についてのチートシート](./WebSocket技術についてのチートシート)
+
+## バックエンド技術
+- [Node.jsの概要](./Node.jsの概要)
 
 ## Linux & シェルスクリプト
 - [findコマンドチートリスト](./findコマンドチートリスト)
@@ -89,4 +94,4 @@
 - [経営・戦略用語集](./経営・戦略用語集)
 - [開発プロジェクトで使用される主要なチャート一覧](./開発プロジェクトで使用される主要なチャート一覧)
 
-# Update Trigger Tue Mar 11 00:36:20 UTC 2025
+# Update Trigger Tue Mar 11 01:30:36 UTC 2025
