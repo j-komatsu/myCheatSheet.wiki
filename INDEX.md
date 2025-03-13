@@ -16,13 +16,16 @@
 
 ## プログラミング言語
 - [ApatchとTomcat連携によるJavaアプリケーション動作フロー](./ApatchとTomcat連携によるJavaアプリケーション動作フロー)
+- [Djangoの概要と実装方式](./Djangoの概要と実装方式)
 - [Dockerチートシート](./Dockerチートシート)
 - [Go言語の環境構築(Windows-Mac)](./Go言語の環境構築(Windows-Mac))
+- [Go言語（Golang）](./Go言語（Golang）)
 - [Javaのバージョン一覧と概要](./Javaのバージョン一覧と概要)
 - [Javaの設計思想と特徴](./Javaの設計思想と特徴)
 - [Javaフレームワーク一覧と概要](./Javaフレームワーク一覧と概要)
 - [Mermaid.js-ユースケース-チートシート](./Mermaid.js-ユースケース-チートシート)
 - [ORMについて](./ORMについて)
+- [Python言語について](./Python言語について)
 - [SpringBootとStrutsの比較](./SpringBootとStrutsの比較)
 - [SpringBootの特徴と使い方](./SpringBootの特徴と使い方)
 - [Springのレイヤー構造について](./Springのレイヤー構造について)
@@ -103,4 +106,4 @@
 - [経営・戦略用語集](./経営・戦略用語集)
 - [開発プロジェクトで使用される主要なチャート一覧](./開発プロジェクトで使用される主要なチャート一覧)
 
-# Update Trigger Wed Mar 12 00:36:00 UTC 2025
+# Update Trigger Thu Mar 13 00:13:29 UTC 2025
