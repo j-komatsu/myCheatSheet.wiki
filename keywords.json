@@ -1,37 +1,454 @@
 {
-    "Gitコマンド": ["Git", "branch", "commit", "push", "merge", "rebase", "clone", "pull", "fetch", "tag", "checkout", "log", "diff", "stash", "reset", "cherry-pick", "submodule"],
-    "Linuxコマンド": ["Linux", "shell", "bash", "command", "cron", "chmod", "chown", "grep", "awk", "sed", "systemctl", "service", "ps", "top", "kill", "nohup", "iptables", "netstat", "df", "du"],
-    "プログラミング言語": ["Python", "Java", "JavaScript", "C++", "C#", "Ruby", "Go", "PHP", "Swift", "Kotlin", "Rust", "TypeScript", "Perl", "Scala", "R", "Dart"],
-    "フレームワーク": ["Spring Boot", "Django", "Flask", "Rails", "Express", "React", "Vue.js", "Angular", "Laravel", "FastAPI", "NestJS", "Nuxt.js", "Svelte"],
-    "データベース": ["SQL", "データ", "クエリ", "スキーマ", "テーブル", "カラム", "インデックス", "ビュー", "ER図", "ACID", "トランザクション"],
-    "RDBMS": ["MySQL", "PostgreSQL", "SQL Server", "Oracle", "SQLite", "MariaDB"],
-    "NoSQL": ["MongoDB", "Redis", "Cassandra", "DynamoDB", "Firestore", "CouchDB", "Neo4j"],
-    "ネットワーク": ["TCP/IP", "HTTP", "HTTPS", "DNS", "プロトコル", "ポート", "ファイアウォール", "ロードバランサ", "VPN", "Ping", "Traceroute", "Nginx", "Apache"],
-    "クラウドサービス": ["AWS", "Azure", "GCP", "クラウド", "コンテナ", "Docker", "Kubernetes"],
-    "AWS": ["EC2", "S3", "CloudFront", "IAM", "Lambda", "RDS", "DynamoDB", "VPC", "CloudWatch", "EKS", "CloudFormation"],
-    "Azure": ["VM", "Blob Storage", "Azure Functions", "Azure AD", "AKS", "CosmosDB", "App Service"],
-    "GCP": ["Compute Engine", "Cloud Storage", "BigQuery", "GKE", "Cloud Run", "Firestore"],
-    "セキュリティ": ["暗号化", "SSL", "TLS", "ファイアウォール", "認証", "認可", "セキュリティグループ", "IAM", "脆弱性", "ペネトレーションテスト", "WAF", "ゼロトラスト", "OAuth2", "JWT"],
-    "開発ツール": ["Docker", "Vagrant", "Ansible", "Terraform", "GitHub Actions", "Jenkins", "CI/CD", "Chef", "Puppet"],
-    "システム設計・アーキテクチャ": ["マイクロサービス", "モノリス", "疎結合", "高可用性", "スケーラビリティ", "負荷分散", "CQRS", "API Gateway", "バックエンド for フロントエンド"],
-    "インフラ": ["オンプレミス", "クラウド", "ハイブリッドクラウド", "エッジコンピューティング", "データセンター", "ロードバランシング", "ストレージ"],
-    "CI/CD・デプロイ・自動化": ["Jenkins", "GitHub Actions", "GitLab CI", "ArgoCD", "Spinnaker", "CircleCI", "CodePipeline"],
-    "コンテナ技術": ["Docker", "Kubernetes", "Helm", "Containerd", "Podman", "CRI-O"],
-    "API・Web開発": ["REST API", "GraphQL", "gRPC", "OpenAPI", "Swagger", "WebSocket", "OAuth2", "JWT"],
-    "フロントエンド技術": ["React", "Vue.js", "Angular", "Next.js", "Nuxt.js", "Svelte", "WebAssembly", "CSS", "SASS", "TypeScript"],
-    "バックエンド技術": ["Node.js", "Spring Boot", "Django", "FastAPI", "Express.js", "Rails", "ASP.NET Core", "PHP", "Go", "Rust"],
-    "プロジェクト管理・アジャイル": ["スクラム", "カンバン", "ウォーターフォール", "プロダクトマネージャー", "JIRA", "Redmine", "Trello", "Notion"],
-    "監視・ロギング・パフォーマンス最適化": ["Prometheus", "Grafana", "New Relic", "Datadog", "ELKスタック", "Sentry", "OpenTelemetry"],
-    "ITマネジメント・ビジネス": ["ITIL", "DevOps", "SRE", "SaaS", "PaaS", "B2B", "B2C", "DX", "カスタマーサクセス"],
-    "Git & バージョン管理": ["Git", "branch", "commit", "push", "merge", "rebase", "clone", "pull", "fetch", "tag", "checkout", "log", "diff", "stash", "reset", "cherry-pick", "GitHub Actions", "GitLab"],
-    "Linux & シェルスクリプト": ["Linux", "shell", "bash", "command", "cron", "chmod", "chown", "grep", "awk", "sed", "find", "systemctl", "service", "ps", "top", "kill", "nohup", "iptables", "netstat"],
-    "クラウド & インフラ": ["クラウド", "AWS", "Azure", "GCP", "コンテナ", "Nginx", "Apache", "ロードバランサ", "プロキシ", "DNS", "SSL", "TLS", "ファイアウォール"],
-    "開発フレームワーク & プログラミング": ["Spring Boot", "Struts", "Django", "Flask", "Rails", "Express", "Java", "Python", "JavaScript", "Kotlin", "C#", "Go", "Rust", "TypeScript"],
-    "CI/CD & DevOps": ["Jenkins", "GitHub Actions", "GitLab CI", "ArgoCD", "Spinnaker", "CircleCI", "CodePipeline", "Terraform", "Ansible"],
-    "データベース & クエリ": ["SQL", "MySQL", "PostgreSQL", "SQL Server", "Oracle", "SQLite", "MongoDB", "Redis", "DynamoDB", "Firestore", "ER図", "データスキーマ"],
-    "API & Web技術": ["REST API", "GraphQL", "gRPC", "WebSocket", "Swagger", "OpenAPI", "OAuth2", "JWT", "CORS", "Cookie", "ブラウザフロー"],
-    "マネジメント & プロジェクト管理": ["スクラム", "カンバン", "ウォーターフォール", "JIRA", "Redmine", "Trello", "Notion", "PM", "PL", "システムエンジニア", "プロダクトマネージャー"],
-    "ビジネス・マーケティング": ["ITビジネス", "デジタル戦略", "マーケティング", "カスタマーサクセス", "財務", "会計", "組織管理", "人事"],
-    "正規表現 & テキスト処理": ["正規表現", "マークダウン", "プロンプトエンジニアリング", "文字列処理"],
-    "その他": []
+    "Git": {
+        "バージョン管理": {
+            "files": [
+                "GitHub-ActionsでWikiを自動管理.md",
+                "GitLabコマンドチートシート‐シチュエーション編.md",
+                "Gitコマンドチートシート.md",
+                "Gitコマンドチートシート‐シチュエーション編.md"
+            ]
+        }
+    },
+    "Linux": {
+        "シェルスクリプト": {
+            "files": [
+                "AWKコマンドチートリスト.md",
+                "Cronジョブチートシート.md",
+                "findコマンドチートリスト.md",
+                "grepコマンドチートリスト.md",
+                "Linuxで容量を調べるためのコマンド集.md",
+                "Linuxコマンドリスト.md",
+                "Linuxシステム管理チートシート.md",
+                "シェルスクリプトの基本チートシート.md"
+            ]
+        }
+    },
+    "クラウド": {
+        "コンテナ技術": {
+            "files": [
+                "Dockerチートシート.md",
+                "クラウド操作チートシート（AWS編）.md"
+            ]
+        }
+    },
+    "CI/CD": {
+        "DevOps": {
+            "files": [
+                "CI-CDツールチートシート（Jenkins）.md"
+            ]
+        }
+    },
+    "開発フレームワーク": {
+        "プログラミング": {
+            "files": [
+                "ApatchとTomcat連携によるJavaアプリケーション動作フロー.md",
+                "Go言語の環境構築(Windows-Mac).md",
+                "Go言語（Golang）.md",
+                "Javaのバージョン一覧と概要.md",
+                "Javaの設計思想と特徴.md",
+                "Javaフレームワーク一覧と概要.md",
+                "Node.jsの概要.md",
+                "SpringBootとStrutsの比較.md",
+                "Strutsの特徴と使い方.md"
+            ]
+        }
+    },
+    "データベース": {
+        "クエリ": {
+            "files": [
+                "SQLクエリチートシート.md",
+                "データベースのER図技術チートシート.md",
+                "データベース型定義チートシート.md"
+            ]
+        }
+    },
+    "API": {
+        "Web技術": {
+            "files": [
+                "httpd.confのデフォルト設定と説明.md",
+                "OpenAPIについて.md",
+                "Swagger-(OpenAPI-3.0)-チートシート.md",
+                "WebSocket技術についてのチートシート.md"
+            ]
+        }
+    },
+    "ネットワーク": {
+        "セキュリティ": {
+            "files": [
+                "httpd.confのデフォルト設定と説明.md",
+                "HTTPステータスコードチートシート.md",
+                "IPアドレス-チートシート.md",
+                "VPNとは.md",
+                "オレオレ証明書（自己署名証明書）.md"
+            ]
+        },
+        "files": [
+            "ネットワーク関連コマンド集.md"
+        ]
+    },
+    "マネジメント": {
+        "プロジェクト管理": {
+            "files": [
+                "PlantUML-ユースケース-チートシート.md",
+                "PMBOK.md",
+                "プロジェクトマネージャー（PM）の役割とタスク.md",
+                "プロジェクトリーダー（PL）の役割とタスク.md",
+                "プロジェクト管理用語集.md"
+            ]
+        }
+    },
+    "ビジネス・マーケティング": {
+        "files": [
+            "ITビジネス用語集.md",
+            "インボイス制度.md",
+            "マーケティング用語集.md",
+            "人事・組織管理用語集.md",
+            "財務・会計用語集.md"
+        ],
+        "keywords": [
+            "ITビジネス",
+            "デジタル戦略",
+            "マーケティング",
+            "財務",
+            "会計",
+            "カスタマーサクセス",
+            "人事",
+            "組織管理",
+            "インボイス制度"
+        ]
+    },
+    "正規表現": {
+        "テキスト処理": {
+            "files": [
+                "マークダウン基本コマンドチートシート.md",
+                "正規表現_作業効率化のための正規表現集.md",
+                "正規表現チートシート.md"
+            ]
+        }
+    },
+    "アーキテクチャ": {
+        "files": [
+            "アーキテクチャの種類.md",
+            "クリーンアーキテクチャ.md",
+            "ドメイン駆動設計（DDD）.md"
+        ],
+        "keywords": [
+            "クリーンアーキテクチャ",
+            "アーキテクチャの種類",
+            "ドメイン駆動設計（DDD）"
+        ]
+    },
+    "開発プロセス": {
+        "files": [
+            "Springのレイヤー構造について.md",
+            "Springアプリケーションのデプロイ手順.md",
+            "ステップ数について.md",
+            "開発プロジェクトで使用される主要なチャート一覧.md"
+        ],
+        "keywords": [
+            "開発プロジェクト",
+            "ステップ数",
+            "デプロイ手順",
+            "Springのレイヤー構造"
+        ]
+    },
+    "プログラミング": {
+        "テスト系": {
+            "files": [
+                "Vitestについて.md",
+                "JPAについて.md",
+                "Vitestについて.md",
+                "JPAについて.md"
+            ]
+        },
+        "Java系": {
+            "files": [
+                "SpringBootの特徴と使い方.md",
+                "SpringBootの特徴と使い方.md"
+            ]
+        },
+        "設計系": {
+            "files": [
+                "Mermaid.js-ユースケース-チートシート.md",
+                "Mermaid.js-ユースケース-チートシート.md"
+            ]
+        }
+    },
+    "AI系": {
+        "files": [
+            "プロンプトカテゴリ別チートシート.md",
+            "プロンプトカテゴリ別チートシート.md"
+        ]
+    },
+    "データベース系": {
+        "files": [
+            "データベースの概要と主要概念.md",
+            "ORMについて.md",
+            "データベースの概要と主要概念.md",
+            "ORMについて.md"
+        ]
+    },
+    "マネジメント & プロジェクト管理": {
+        "files": [
+            "プロジェクト計画書.md",
+            "システムエンジニア（SE）の役割とタスク.md",
+            "プロジェクト計画書.md",
+            "システムエンジニア（SE）の役割とタスク.md"
+        ],
+        "keywords": [
+            "JIRA",
+            "プロダクトマネージャー",
+            "PM",
+            "スクラム",
+            "PL",
+            "カンバン",
+            "Notion",
+            "Trello",
+            "ウォーターフォール",
+            "Redmine",
+            "プロジェクト管理"
+        ]
+    },
+    "用語集系": {
+        "files": [
+            "IT・デジタル用語集.md",
+            "経営・戦略用語集.md",
+            "IT・デジタル用語集.md",
+            "経営・戦略用語集.md"
+        ]
+    },
+    "ナレッジ系": {
+        "files": [
+            "ブラウザからリクエストが送られてレスポンスが返るまでのフロー.md",
+            "名前解決と静的ファイル返却の流れ.md",
+            "LINEの既読になるまでのフロー技術.md",
+            "ブラウザからリクエストが送られてレスポンスが返るまでのフロー.md",
+            "名前解決と静的ファイル返却の流れ.md",
+            "LINEの既読になるまでのフロー技術.md"
+        ]
+    },
+    "フロントエンド系": {
+        "files": [
+            "フロントエンドのSPA.md",
+            "フロントエンドのSPA.md"
+        ]
+    },
+    "アーキテクチャ系": {
+        "files": [
+            "マイクロサービスアーキテクチャ.md",
+            "マイクロサービスアーキテクチャ.md"
+        ]
+    },
+    "Git & バージョン管理": {
+        "files": [],
+        "keywords": [
+            "branch",
+            "merge",
+            "fetch",
+            "tag",
+            "push",
+            "GitHub Actions",
+            "diff",
+            "commit",
+            "GitLab",
+            "rebase",
+            "pull",
+            "stash",
+            "reset",
+            "clone",
+            "cherry-pick",
+            "log",
+            "checkout",
+            "Git"
+        ]
+    },
+    "Linux & シェルスクリプト": {
+        "files": [],
+        "keywords": [
+            "シェルスクリプト",
+            "grep",
+            "kill",
+            "iptables",
+            "cron",
+            "Linux",
+            "bash",
+            "find",
+            "nohup",
+            "service",
+            "top",
+            "shell",
+            "ps",
+            "awk",
+            "netstat",
+            "chown",
+            "chmod",
+            "sed",
+            "command",
+            "systemctl"
+        ]
+    },
+    "クラウド & コンテナ技術": {
+        "files": [],
+        "keywords": [
+            "Springアプリデプロイ",
+            "Docker",
+            "GCP",
+            "Kubernetes",
+            "Containerd",
+            "CRI-O",
+            "AWS",
+            "クラウド操作",
+            "クラウド",
+            "Podman",
+            "Azure",
+            "Helm"
+        ]
+    },
+    "CI/CD & DevOps": {
+        "files": [],
+        "keywords": [
+            "Terraform",
+            "GitHub Actions",
+            "ArgoCD",
+            "Jenkins",
+            "CircleCI",
+            "Spinnaker",
+            "CodePipeline",
+            "CI/CDツール",
+            "Ansible",
+            "GitLab CI"
+        ]
+    },
+    "開発フレームワーク & プログラミング": {
+        "files": [],
+        "keywords": [
+            "Flask",
+            "TypeScript",
+            "Laravel",
+            "Python",
+            "NestJS",
+            "Django",
+            "Rust",
+            "Spring Boot",
+            "Vue.js",
+            "Express",
+            "Go",
+            "React",
+            "JavaScript",
+            "Angular",
+            "Struts",
+            "Rails",
+            "Node.js",
+            "Java",
+            "FastAPI"
+        ]
+    },
+    "データベース & クエリ": {
+        "files": [],
+        "keywords": [
+            "Firestore",
+            "SQLite",
+            "ER図",
+            "データベース型定義",
+            "SQL",
+            "SQL Server",
+            "Oracle",
+            "MongoDB",
+            "Redis",
+            "PostgreSQL",
+            "データスキーマ",
+            "DynamoDB",
+            "MySQL"
+        ]
+    },
+    "API & Web技術": {
+        "files": [],
+        "keywords": [
+            "OpenAPI",
+            "httpd.conf",
+            "gRPC",
+            "CORS",
+            "WebSocket",
+            "Cookie",
+            "REST API",
+            "GraphQL",
+            "Swagger",
+            "JWT",
+            "OAuth2"
+        ]
+    },
+    "ネットワーク & セキュリティ": {
+        "files": [],
+        "keywords": [
+            "ファイアウォール",
+            "Ping",
+            "Nginx",
+            "プロトコル",
+            "ロードバランサ",
+            "VPN",
+            "オレオレ証明書",
+            "TCP/IP",
+            "IPアドレス",
+            "Traceroute",
+            "ポート",
+            "DNS",
+            "HTTPS",
+            "Apache",
+            "HTTP"
+        ]
+    },
+    "セキュリティ & 認証技術": {
+        "files": [],
+        "keywords": [
+            "SSL",
+            "ペネトレーションテスト",
+            "ゼロトラスト",
+            "OAuth2",
+            "暗号化",
+            "IAM",
+            "TLS",
+            "認可",
+            "JWT",
+            "認証",
+            "脆弱性",
+            "WAF"
+        ]
+    },
+    "AI・機械学習": {
+        "files": [],
+        "keywords": [
+            "データサイエンス",
+            "深層学習",
+            "機械学習",
+            "モデル学習",
+            "PyTorch",
+            "TensorFlow",
+            "scikit-learn"
+        ]
+    },
+    "監視・ロギング・パフォーマンス最適化": {
+        "files": [],
+        "keywords": [
+            "Grafana",
+            "ELKスタック",
+            "New Relic",
+            "Sentry",
+            "Datadog",
+            "OpenTelemetry",
+            "Prometheus"
+        ]
+    },
+    "正規表現 & テキスト処理": {
+        "files": [],
+        "keywords": [
+            "文字列処理",
+            "マークダウン",
+            "プロンプトエンジニアリング",
+            "正規表現"
+        ]
+    },
+    "その他": {
+        "files": [],
+        "keywords": []
+    }
 }
