@@ -16,21 +16,54 @@ JavaScriptのコードに型安全性を追加し、エラーを事前に防ぐ�
 | クラスベースのオブジェクト指向 | クラスや継承のサポート |
 
 ### 専門者向けの説明
-TypeScriptはJavaScriptのスーパーセットであり、静的型付け、構造的型システム、および型推論を備えています。型定義を導入することで、コードの保守性と信頼性が向上し、大規模な開発でも安全に利用できます。
+TypeScriptはJavaScriptのスーパーセットであり、静的型付け、構造的型システム、および型推論を備えています。  
+型定義を導入することで、コードの保守性と信頼性が向上し、大規模な開発でも安全に利用できます。
 
 ## 2. TypeScriptの基本
 
 ### 2.1 型の種類
+#### `let` とは？
+`let` は変数を宣言するためのキーワードで、再代入が可能です。`const` とは異なり、後から値を変更できます。
+
+#### `boolean` とは？
+`boolean` は真偽値（`true` または `false`）を扱う型です。
 ```typescript
 let isDone: boolean = false;
+```
+
+#### `number` とは？
+`number` は整数や浮動小数点を扱う型です。
+```typescript
 let age: number = 30;
+```
+
+#### `string` とは？
+`string` は文字列を扱う型です。
+```typescript
 let name: string = "Taro";
+```
+
+#### `array` とは？
+`array` は同じ型の値を複数持つ配列です。
+```typescript
 let list: number[] = [1, 2, 3];
+```
+
+#### `tuple` とは？
+`tuple` は異なる型の値を固定の順序で持つ配列です。
+```typescript
 let tuple: [string, number] = ["hello", 10];
+```
+
+#### `any` とは？
+`any` はどんな型でも代入できる型です。型安全性が損なわれるため、できる限り使用を避けるべきです。
+```typescript
 let notSure: any = 4;
 ```
 
-### 2.2 インターフェース
+### 2.2 インターフェースとは？
+TypeScriptのインターフェースは、オブジェクトの形を定義する仕組みです。  
+クラスやオブジェクトがどのようなプロパティやメソッドを持つべきかを指定できます。
 ```typescript
 interface Person {
   name: string;
@@ -44,13 +77,22 @@ const user: Person = {
 ```
 
 ## 3. TypeScriptの設定（tsconfig.json）
+### tsconfig.jsonとは？
+`tsconfig.json` はTypeScriptのコンパイラオプションを定義する設定ファイルです。  
+このファイルをプロジェクトのルートに置くことで、TypeScriptの動作を統一し、開発者全員が同じ設定でコンパイルできます。
+
+### なぜ設定する？
+TypeScriptはコンパイル時にJavaScriptへ変換されます。  
+その際、どのバージョンのJavaScriptに変換するか、どのルールを適用するかを制御するために `tsconfig.json` を設定します。
+
+**例:**
 ```json
 {
   "compilerOptions": {
-    "target": "ES6",
-    "module": "CommonJS",
-    "strict": true,
-    "esModuleInterop": true
+    "target": "ES6", // 出力するJavaScriptのバージョン
+    "module": "CommonJS", // モジュールの形式
+    "strict": true, // 厳格な型チェックを有効化
+    "esModuleInterop": true // ESモジュールとの互換性を確保
   }
 }
 ```
@@ -88,4 +130,3 @@ Hello, Taro!
 ```
 
 ---
-
