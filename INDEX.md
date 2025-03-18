@@ -124,4 +124,4 @@
 - [経営・戦略用語集](./経営・戦略用語集)
 - [開発者向け-AI-技術概要](./開発者向け-AI-技術概要)
 
-# Update Trigger Mon Mar 17 00:38:16 UTC 2025
+# Update Trigger Tue Mar 18 00:36:28 UTC 2025
