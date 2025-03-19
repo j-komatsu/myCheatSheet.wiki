@@ -1,210 +1,48 @@
 {
     "Git & バージョン管理": [
-        "Git",
-        "GitHub Actions",
-        "GitLab",
-        "branch",
-        "commit",
-        "push",
-        "merge",
-        "rebase",
-        "clone",
-        "pull",
-        "fetch",
-        "tag",
-        "checkout",
-        "log",
-        "diff",
-        "stash",
-        "reset",
-        "cherry-pick"
+        "【Git】"
     ],
     "Linux & シェルスクリプト": [
-        "Linux",
-        "shell",
-        "bash",
-        "command",
-        "cron",
-        "chmod",
-        "chown",
-        "grep",
-        "awk",
-        "sed",
-        "find",
-        "systemctl",
-        "service",
-        "ps",
-        "top",
-        "kill",
-        "nohup",
-        "iptables",
-        "netstat",
-        "シェルスクリプト"
+        "【Linux】"
     ],
     "クラウド & コンテナ技術": [
-        "AWS",
-        "Azure",
-        "GCP",
-        "クラウド",
-        "Docker",
-        "Kubernetes",
-        "Helm",
-        "Containerd",
-        "Podman",
-        "CRI-O",
-        "クラウド操作",
-        "Springアプリデプロイ"
+        "【クラウド】"
     ],
     "CI/CD & DevOps": [
-        "Jenkins",
-        "GitHub Actions",
-        "GitLab CI",
-        "ArgoCD",
-        "Spinnaker",
-        "CircleCI",
-        "CodePipeline",
-        "Terraform",
-        "Ansible",
-        "CI/CDツール"
+        "【CI-CD】"
     ],
     "開発フレームワーク & プログラミング": [
-        "Spring Boot",
-        "Django",
-        "Flask",
-        "Rails",
-        "Express",
-        "React",
-        "Vue.js",
-        "Angular",
-        "Laravel",
-        "FastAPI",
-        "NestJS",
-        "Java",
-        "Python",
-        "JavaScript",
-        "Go",
-        "Rust",
-        "TypeScript",
-        "Node.js",
-        "Struts"
+        "【プログラミング】"
     ],
     "データベース & クエリ": [
-        "SQL",
-        "MySQL",
-        "PostgreSQL",
-        "SQL Server",
-        "Oracle",
-        "SQLite",
-        "MongoDB",
-        "Redis",
-        "DynamoDB",
-        "Firestore",
-        "ER図",
-        "データスキーマ",
-        "データベース型定義"
+        "【データベース】"
     ],
     "API & Web技術": [
-        "REST API",
-        "GraphQL",
-        "gRPC",
-        "WebSocket",
-        "Swagger",
-        "OpenAPI",
-        "OAuth2",
-        "JWT",
-        "CORS",
-        "Cookie",
-        "httpd.conf"
+        "【API】"
     ],
     "ネットワーク & セキュリティ": [
-        "TCP/IP",
-        "HTTP",
-        "HTTPS",
-        "DNS",
-        "プロトコル",
-        "ポート",
-        "ファイアウォール",
-        "ロードバランサ",
-        "VPN",
-        "Ping",
-        "Traceroute",
-        "Nginx",
-        "Apache",
-        "IPアドレス",
-        "オレオレ証明書"
+        "【ネットワーク】"
     ],
-    "セキュリティ & 認証技術": [
-        "暗号化",
-        "SSL",
-        "TLS",
-        "認証",
-        "認可",
-        "IAM",
-        "脆弱性",
-        "ペネトレーションテスト",
-        "WAF",
-        "ゼロトラスト",
-        "OAuth2",
-        "JWT"
-    ],
+    "セキュリティ & 認証技術": [],
     "AI・機械学習": [
-        "機械学習",
-        "深層学習",
-        "TensorFlow",
-        "PyTorch",
-        "scikit-learn",
-        "モデル学習",
-        "データサイエンス"
+        "【AI】"
     ],
-    "監視・ロギング・パフォーマンス最適化": [
-        "Prometheus",
-        "Grafana",
-        "New Relic",
-        "Datadog",
-        "ELKスタック",
-        "Sentry",
-        "OpenTelemetry"
-    ],
+    "監視・ロギング・パフォーマンス最適化": [],
     "マネジメント & プロジェクト管理": [
-        "スクラム",
-        "カンバン",
-        "ウォーターフォール",
-        "JIRA",
-        "Redmine",
-        "Trello",
-        "Notion",
-        "PM",
-        "PL",
-        "プロダクトマネージャー",
-        "プロジェクト管理"
+        "【プロジェクト管理】"
     ],
     "ビジネス・マーケティング": [
-        "ITビジネス",
-        "デジタル戦略",
-        "マーケティング",
-        "カスタマーサクセス",
-        "財務",
-        "会計",
-        "組織管理",
-        "人事",
-        "インボイス制度"
+        "【用語集】"
     ],
-    "正規表現 & テキスト処理": [
-        "正規表現",
-        "マークダウン",
-        "プロンプトエンジニアリング",
-        "文字列処理"
-    ],
+    "正規表現 & テキスト処理": [],
     "アーキテクチャ": [
-        "クリーンアーキテクチャ",
-        "アーキテクチャの種類",
-        "ドメイン駆動設計（DDD）"
+        "【アーキテクチャ】"
     ],
     "開発プロセス": [
-        "開発プロジェクト",
-        "デプロイ手順",
-        "Springのレイヤー構造",
-        "ステップ数"
+        "【開発】"
     ],
-    "その他": []
+    "その他": [],
+    "開発ナレッジ": [
+        "【開発ナレッジ】"
+    ]
 }
