@@ -62,3 +62,79 @@ eval "$(zoxide init zsh)"
 ターミナルの操作がスムーズになり、作業効率が向上します。
 
 必要に応じて、追加のツール（`lazygit`, `httpie`, `docker-compose` など）を導入してください！ 🚀
+
+---
+
+
+## 備考
+
+## Oh My Zsh あり・なしの `.zshrc` 設定の違い
+
+## **💡 `.zshrc` のカスタマイズは Oh My Zsh が前提？**
+
+`.zshrc` のカスタマイズは **Oh My Zsh のインストールが前提ではない** ですが、Oh My Zsh を導入すると **追加の機能が使える** というメリットがあります。
+
+---
+
+## **✅ Oh My Zsh なしでも `.zshrc` はカスタマイズ可能**
+Oh My Zsh がなくても、`~/.zshrc` を編集すればエイリアスや環境変数を自由に設定できます。
+
+### **🔹 基本的な `.zshrc` 設定（Oh My Zsh なし）**
+```sh
+# カラー付き ls（exa を ls の代わりに）
+alias ls='exa -l --icons'
+
+# cat の代わりに bat を使用
+alias cat='bat'
+
+# grep の代わりに ripgrep を使用
+alias grep='rg'
+
+# cd を zoxide で強化（ディレクトリ移動を爆速化）
+eval "$(zoxide init zsh)"
+
+# fzf（履歴検索を強化）
+export FZF_DEFAULT_COMMAND='fd --type f'
+bindkey '^R' fzf-history-widget
+```
+**👆 これだけでも十分便利に使える。**
+
+---
+
+## **🔹 Oh My Zsh を入れるとできること**
+Oh My Zsh をインストールすると、`.zshrc` の設定がよりパワフルになります。特に **プラグインの導入が簡単になる** のが大きなメリット。
+
+### **🔹 Oh My Zsh の場合の `.zshrc`**
+```sh
+# テーマ（Powerlevel10k を適用）
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+# Oh My Zsh のプラグイン
+plugins=(git zoxide fzf)
+
+# exa, bat, ripgrep などの便利エイリアス
+alias ls='exa -l --icons'
+alias cat='bat'
+alias grep='rg'
+
+# fzf 履歴検索
+bindkey '^R' fzf-history-widget
+```
+**👆 Oh My Zsh の `plugins` 設定を使うと、zoxide などの機能が自動で有効になる。**
+
+---
+
+## **🚀 結論**
+
+| 項目 | Oh My Zsh なし | Oh My Zsh あり |
+|------|---------------|---------------|
+| **エイリアス設定** | `.zshrc` で手動設定 | `.zshrc` で簡単設定 |
+| **プラグイン管理** | 自分でスクリプトを書く | `plugins=(git fzf zoxide)` で簡単導入 |
+| **プロンプトの変更** | 手動でカスタマイズ | Powerlevel10k などのテーマを簡単適用 |
+| **Git情報の表示** | 手動で設定 | デフォルトで Git 情報を表示 |
+
+- **Oh My Zsh なし → シンプルで軽量、最低限のカスタマイズ**
+- **Oh My Zsh あり → プラグインやテーマを活用して強力な環境構築が可能**
+
+`.zshrc` のカスタマイズは **Oh My Zsh なしでもできるが、Oh My Zsh を入れるとより便利にカスタマイズしやすい** ということです！ 🎯🚀
+
