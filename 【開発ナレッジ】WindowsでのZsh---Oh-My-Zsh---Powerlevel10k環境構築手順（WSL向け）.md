@@ -96,16 +96,30 @@ ls ~/.oh-my-zsh/custom/themes/powerlevel10k
 ---
 
 ## ✅ ステップ5：フォント設定（MesloLGS NF）
-Powerlevel10k を正しく表示するには Nerd Font が必要。
+Powerlevel10k を正しく表示するには Nerd Font が必要です。
 
-### 1. 以下のフォントをダウンロード：
-- https://github.com/romkatv/powerlevel10k#manual-font-installation
+### 1. MesloLGS NF フォントをダウンロード＆インストール
+以下のリンクから、4種類のフォントファイル（*.ttf）をそれぞれダウンロードしてください：
 
-### 2. Windows Terminal の設定を変更：
-- `設定 > プロファイル > Ubuntu > フォントフェイス` に `MesloLGS NF` を設定
+🔗 [MesloLGS NF フォント一覧](https://github.com/romkatv/powerlevel10k-media)
+
+- `MesloLGS NF Regular.ttf`
+- `MesloLGS NF Bold.ttf`
+- `MesloLGS NF Italic.ttf`
+- `MesloLGS NF Bold Italic.ttf`
+
+⬇ 各ファイルを右クリック →「インストール」を選択。
+
+### 2. Windows Terminal の設定を変更
+```text
+設定 → プロファイル → Ubuntu → 外観 → フォント → "MesloLGS NF"
+```
+> フォント名を正しく入力（`MesloLGS NF`）しないと反映されません。
 
 ### 🔍 確認方法
-- `p10k configure` を実行したときにアイコンが正しく表示されていればOK
+- ターミナルで `p10k configure` を再実行し、アイコンやシンボルが **すべて正しく表示されるか** 確認してください。
+  - ✔ アイコンが文字化けせず見える
+  - ✔ Gitアイコン、ブランチマーク、フォルダアイコンなどがカラーで表示される
 
 ---
 
