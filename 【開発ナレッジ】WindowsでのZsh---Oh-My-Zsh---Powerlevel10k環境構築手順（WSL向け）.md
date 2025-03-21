@@ -136,31 +136,54 @@ Powerlevel10k を正しく表示するには Nerd Font が必要です。
 > フォント名を正しく入力（`MesloLGS NF`）しないと反映されません。
 
 ### 🔍 確認方法
+- ターミナルを再起動し、Powerlevel10k のプロンプトが表示されているか確認します。
+- `p10k configure` が「command not found」になる場合、Powerlevel10k の設定ファイルがまだ読み込まれていない可能性があります。
+
+### 🛠 トラブルシューティング：p10k configure が使えない場合
+```bash
+# Powerlevel10k が正しく読み込まれるように、.zshrc の末尾に以下を追記
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# さらにテーマが読み込まれているか確認するために、この行も追加（明示的に）
+source ~/.oh-my-zsh/custom/themes/powerlevel10k/powerlevel10k.zsh-theme
+```
+その後、以下を実行：
+```bash
+exec zsh
+```
+または WSL を再起動し、再度 `p10k configure` を試してください。
+
+---
+
+### 🔍 確認方法
 - ターミナルで `p10k configure` を再実行し、アイコンやシンボルが **すべて正しく表示されるか** 確認してください。
   - ✔ アイコンが文字化けせず見える
   - ✔ Gitアイコン、ブランチマーク、フォルダアイコンなどがカラーで表示される
 
 ---
 
-## ✅ ステップ6：開発者向け便利ツールのインストール
+## ✅ ステップ6：開発者向け便利ツールのインストール（任意）
+以下は `.zshrc` カスタマイズの利便性を高めるためのツールですが、**すべて必須ではありません**。
+必要に応じて個別にインストールしてください。
+
 ```bash
 sudo apt install exa bat ripgrep fd-find fzf zoxide -y
 ```
 
-`bat` は `batcat` としてインストールされる場合があるのでエイリアス設定：
+> ⚠ `bat` は `batcat` という名前でインストールされることがあります。
+
+### 🔍 確認方法（各ツールがインストールされたか確認）
 ```bash
-echo "alias bat='batcat'" >> ~/.zshrc
+exa --version       # exa の確認
+batcat --version    # bat の確認（エイリアス設定で bat に変更可）
+rg --version         # ripgrep
+fzf --version        # fzf
+zoxide --version     # zoxide
 ```
 
-### 🔍 確認方法
-```bash
-exa --version
-batcat --version
-rg --version
-fzf --version
-zoxide --version
-```
-すべてバージョンが表示されれば成功。
+### 💡 バージョンが表示されない場合の対応
+- ツールが未インストールの可能性があります → `apt install` コマンドを再実行してください。
+- 使用しない場合は `.zshrc` に対応エイリアスを設定しなければ問題ありません。
 
 ---
 
