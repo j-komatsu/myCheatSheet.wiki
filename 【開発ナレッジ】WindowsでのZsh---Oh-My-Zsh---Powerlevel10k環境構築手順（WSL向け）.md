@@ -26,7 +26,14 @@ graph TD;
 # PowerShell（管理者権限）で実行
 wsl --install
 ```
-再起動後、Ubuntu などのディストリビューションを選んで初期設定。
+
+### 🔍 確認方法
+- 再起動後、自動的に Ubuntu 等の Linux ディストリビューションの初期セットアップ画面が表示されます。
+- `cmd` または `Windows Terminal` を開いて、以下を実行：
+```cmd
+wsl
+```
+- 表示が `user@xxxx:~$` のようになれば WSL に入れています。
 
 ---
 
@@ -36,11 +43,25 @@ sudo apt update && sudo apt install zsh git curl -y
 chsh -s $(which zsh)
 ```
 
+### 🔍 確認方法
+```bash
+zsh --version
+echo $SHELL
+```
+- `zsh 5.x.x` のように表示されればOK。
+- `$SHELL` の出力が `/usr/bin/zsh` になっていればログインシェルとして設定済みです。
+
 ---
 
 ## ✅ ステップ3：Oh My Zsh のインストール
 ```bash
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+```
+
+### 🔍 確認方法
+- `~/.oh-my-zsh` フォルダが作成されていれば成功
+```bash
+ls ~/.oh-my-zsh
 ```
 
 ---
@@ -66,6 +87,12 @@ source ~/.zshrc
 p10k configure
 ```
 
+### 🔍 確認方法
+```bash
+ls ~/.oh-my-zsh/custom/themes/powerlevel10k
+```
+- `README.md`, `powerlevel10k.zsh-theme` などがあればOK
+
 ---
 
 ## ✅ ステップ5：フォント設定（MesloLGS NF）
@@ -76,6 +103,9 @@ Powerlevel10k を正しく表示するには Nerd Font が必要。
 
 ### 2. Windows Terminal の設定を変更：
 - `設定 > プロファイル > Ubuntu > フォントフェイス` に `MesloLGS NF` を設定
+
+### 🔍 確認方法
+- `p10k configure` を実行したときにアイコンが正しく表示されていればOK
 
 ---
 
@@ -88,6 +118,16 @@ sudo apt install exa bat ripgrep fd-find fzf zoxide -y
 ```bash
 echo "alias bat='batcat'" >> ~/.zshrc
 ```
+
+### 🔍 確認方法
+```bash
+exa --version
+batcat --version
+rg --version
+fzf --version
+zoxide --version
+```
+すべてバージョンが表示されれば成功。
 
 ---
 
@@ -110,6 +150,19 @@ eval "$(zoxide init zsh)"
 # fzf の履歴検索
 export FZF_DEFAULT_COMMAND='fd --type f'
 bindkey '^R' fzf-history-widget
+```
+
+反映：
+```bash
+source ~/.zshrc
+```
+
+### 🔍 確認方法
+```bash
+ls        # exa の出力形式で表示されるか？
+cat file  # bat の出力になっているか？
+grep xxx  # rg が使われているか？
+z foo     # zoxide による移動ができるか？
 ```
 
 ---
