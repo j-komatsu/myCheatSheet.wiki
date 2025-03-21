@@ -108,6 +108,106 @@ alias grep='rg'
 eval "$(zoxide init zsh)"
 alias j='z'  # `j` でディレクトリジャンプ
 
+# ファイル操作・ディレクトリ管理
+# pwd を強調表示付きに
+alias pwd='echo -e "\033[1;32m$(command pwd)\033[0m"'
+
+# cp を確認付きで（上書き確認）
+alias cp='cp -i'
+
+# mv を確認付きで
+alias mv='mv -i'
+
+# rm を確認付きで（安全）
+alias rm='rm -i'
+
+# mkdir を親ディレクトリも一緒に作成するように
+alias mkdir='mkdir -p'
+
+# rmdir は確認付きで（空でない場合エラー）
+alias rmdir='rmdir -v'
+
+# ファイル閲覧・検索
+# find のラッパー（わかりやすいオプション付き）
+alias ffind='find . -name'
+
+# grep は ripgrep を使って高速化
+alias grep='rg'
+
+# head と tail にカラー付きパイプを追加可能
+alias head='head -n 20'
+alias tail='tail -n 20'
+
+# sort, uniq, wc はそのままでもよいが、例として
+alias countuniq='sort | uniq -c | sort -nr'
+
+# アーカイブ・転送
+# tar のよく使うパターン
+alias untar='tar -xvzf'
+alias maketar='tar -cvzf'
+
+# curl のシンプル化
+alias curljson='curl -H "Content-Type: application/json" -X POST'
+
+# wget がなければ curl をエミュレート
+alias wget='curl -O'
+
+# scp の省略系
+alias scpget='scp user@host:/path/to/file ./'
+alias scpput='scp ./file user@host:/path/to/dir/'
+
+# rsync によるミラー同期
+alias sync='rsync -avz --progress'
+
+# システム管理・モニタリング
+# chmod のショートカット
+alias chmodx='chmod +x'
+
+# chown 確認付き
+alias chown='chown -v'
+
+# df, du をより人間に優しく
+alias df='df -h'
+alias du='du -h -d 1'
+
+# top を htop または btop に差し替え
+alias top='btop'
+
+# ps を列追加して見やすく
+alias psg='ps aux | grep -v grep | grep -i'
+
+# kill にプロセス名で簡易指定
+function pkillname() {
+  ps aux | grep "$1" | grep -v grep | awk '{print $2}' | xargs kill -9
+}
+
+# ネットワーク関連
+# ping の回数を制限して高速化
+alias ping='ping -c 5'
+
+# ifconfig → ip に切り替え（Mac用の場合 `ip` は未対応）
+alias myip="ipconfig getifaddr en0"
+
+# netstat の代わりに lsof を活用（要インストール）
+alias ports='lsof -i -P -n | grep LISTEN'
+
+# DNS調査
+alias dnslookup='dig +short'
+alias dnsdetail='dig +nocmd any +multiline +noall +answer'
+
+# 日時・システム状態
+# 現在の日時をフォーマット付きで表示
+alias now='date "+%Y-%m-%d %H:%M:%S"'
+
+# uptime をシンプル表示
+alias uptime='uptime | cut -d "," -f1'
+
+# メモリ情報
+alias meminfo='vm_stat'
+
+# システム統計
+alias sysstats='vm_stat && iostat && uptime'
+
 # `git` を `lazygit` で強化（ターミナルGit UI）
 alias lg='lazygit'
 
