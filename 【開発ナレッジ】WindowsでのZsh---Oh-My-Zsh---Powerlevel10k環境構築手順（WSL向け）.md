@@ -111,9 +111,28 @@ Powerlevel10k を正しく表示するには Nerd Font が必要です。
 ⬇ 各ファイルを右クリック →「インストール」を選択。
 
 ### 2. Windows Terminal の設定を変更
-```text
-設定 → プロファイル → Ubuntu → 外観 → フォント → "MesloLGS NF"
-```
+#### ✅ 操作手順：
+1. **Windows Terminal を起動**（スタートメニューから「Windows Terminal」と検索）
+2. 上部タブ右の「▼」から `設定` を選択
+3. 左側の「プロファイル」一覧から `Ubuntu` を選択
+4. 「外観」セクションをクリック
+5. 「フォントフェイス」欄に `MesloLGS NF` と入力（正確に）
+6. 保存して閉じる
+
+> フォント名を正しく入力（`MesloLGS NF`）しないと反映されません。
+
+#### 💡 Windows Terminal が見つからない場合
+以下のいずれかの方法でインストールできます：
+
+- **Microsoft Store からインストール**：
+  - スタートメニューから「Microsoft Store」を開き、「Windows Terminal」で検索 → 「インストール」
+
+- **公式GitHubリリースページからインストール**：
+  - [https://github.com/microsoft/terminal/releases](https://github.com/microsoft/terminal/releases) にアクセスし、最新版の `.msixbundle` をダウンロード・実行
+
+- **代替手段として `wsl.exe` を直接使用**：
+  - `cmd` から `wsl` と入力して WSL に入ったあと、そのまま `zsh` を使うことも可能です（ただしPowerlevel10kの表示は不完全になる可能性あり）
+
 > フォント名を正しく入力（`MesloLGS NF`）しないと反映されません。
 
 ### 🔍 確認方法
