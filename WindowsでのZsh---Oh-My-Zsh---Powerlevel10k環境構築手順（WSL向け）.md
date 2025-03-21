@@ -1,0 +1,122 @@
+# WindowsでのZsh + Oh My Zsh + Powerlevel10k環境構築手順（WSL向け）
+
+## 🧭 対象者
+- Windows 10 / 11 を使っているエンジニア
+- `.zshrc` ベースのカスタマイズを Windows 上で実現したい方
+- WSL（Windows Subsystem for Linux）を使って Linux 開発環境を構築したい方
+
+---
+
+## 🚀 構築の全体フロー（Mermaid フローチャート）
+```mermaid
+graph TD;
+    A[WSLを有効化] --> B[Linuxディストリビューションをインストール]
+    B --> C[Zshをインストール]
+    C --> D[Oh My Zshを導入]
+    D --> E[Powerlevel10kを導入]
+    E --> F[フォント設定（MesloLGS NF）]
+    F --> G[必要なツールを導入（exa, bat, fzfなど）]
+    G --> H[`.zshrc` カスタマイズを適用]
+```
+
+---
+
+## ✅ ステップ1：WSLの有効化
+```powershell
+# PowerShell（管理者権限）で実行
+wsl --install
+```
+再起動後、Ubuntu などのディストリビューションを選んで初期設定。
+
+---
+
+## ✅ ステップ2：Linux上でZsh環境を整備
+```bash
+sudo apt update && sudo apt install zsh git curl -y
+chsh -s $(which zsh)
+```
+
+---
+
+## ✅ ステップ3：Oh My Zsh のインストール
+```bash
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+```
+
+---
+
+## ✅ ステップ4：Powerlevel10k のインストール
+```bash
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/powerlevel10k
+```
+
+`.zshrc` に以下を追加：
+```bash
+ZSH_THEME="powerlevel10k/powerlevel10k"
+```
+
+反映：
+```bash
+source ~/.zshrc
+```
+
+初回に以下を実行してプロンプトをカスタマイズ：
+```bash
+p10k configure
+```
+
+---
+
+## ✅ ステップ5：フォント設定（MesloLGS NF）
+Powerlevel10k を正しく表示するには Nerd Font が必要。
+
+### 1. 以下のフォントをダウンロード：
+- https://github.com/romkatv/powerlevel10k#manual-font-installation
+
+### 2. Windows Terminal の設定を変更：
+- `設定 > プロファイル > Ubuntu > フォントフェイス` に `MesloLGS NF` を設定
+
+---
+
+## ✅ ステップ6：開発者向け便利ツールのインストール
+```bash
+sudo apt install exa bat ripgrep fd-find fzf zoxide -y
+```
+
+`bat` は `batcat` としてインストールされる場合があるのでエイリアス設定：
+```bash
+echo "alias bat='batcat'" >> ~/.zshrc
+```
+
+---
+
+## ✅ ステップ7：`.zshrc` カスタマイズの適用
+あなたの `.zshrc` に以下のような設定を追記・適用してください：
+
+```bash
+# exa を ls に
+alias ls='exa -l --icons'
+
+# cat を bat に
+alias cat='bat'
+
+# grep を rg に
+alias grep='rg'
+
+# zoxide の初期化
+eval "$(zoxide init zsh)"
+
+# fzf の履歴検索
+export FZF_DEFAULT_COMMAND='fd --type f'
+bindkey '^R' fzf-history-widget
+```
+
+---
+
+## 🎉 完了！
+
+これで **Windows + WSL 上で Zsh + Oh My Zsh + Powerlevel10k** を活用したターミナル環境が整いました。  
+Mac 同様の快適な `.zshrc` カスタマイズもそのまま使えます！
+
+**必要に応じて `.zshrc` カスタマイズテンプレートを別途参照してください。**
