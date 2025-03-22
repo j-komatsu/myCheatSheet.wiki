@@ -1,6 +1,3 @@
-
-
-
 # Kotlinについて
 
 ## 読み方
@@ -37,12 +34,39 @@ public class Main {
     }
 }
 ```
+
 **Kotlin**
 ```kotlin
 fun main() {
     println("Hello, World!")
 }
 ```
+
+### Kotlinのmain関数に修飾子がない理由
+
+Kotlinでは `fun main()` のように、Javaの `public static void main(String[] args)` のような修飾子が不要です。
+これはKotlinが **トップレベル関数（クラスに属さない関数）** をサポートしており、
+Kotlinコンパイラが自動的に `public static void main` 相当のメソッドとして変換してくれるからです。
+
+#### JavaとKotlinのmain関数の比較表
+
+| 要素            | Java                             | Kotlin                              |
+|-----------------|----------------------------------|--------------------------------------|
+| public           | 明示が必要                       | デフォルトでpublic                  |
+| static           | 必須                             | トップレベル関数として暗黙的にstatic相当 |
+| void             | 明示が必要                       | Unit型（省略可）                     |
+| String[] args    | 必須                             | `args: Array<String>`で受け取り可   |
+
+#### Kotlinで引数ありのmain
+```kotlin
+fun main(args: Array<String>) {
+    println("引数: ${'$'}{args.joinToString()}")
+}
+```
+
+> 🔹 Kotlinは「必要な修飾子は裏で補ってくれる最新の電動アシスト自転車」みたいな存在！
+
+---
 
 ### たとえ話：Kotlinは“最新式の電動自転車”
 
