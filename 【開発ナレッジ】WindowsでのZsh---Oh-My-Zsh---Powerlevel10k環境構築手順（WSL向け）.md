@@ -229,3 +229,164 @@ z foo     # zoxide による移動ができるか？
 Mac 同様の快適な `.zshrc` カスタマイズもそのまま使えます！
 
 **必要に応じて `.zshrc` カスタマイズテンプレートを別途参照してください。**
+
+# 🛠 トラブルシューティング：Zsh + Oh My Zsh + Powerlevel10k（WSL向け）
+
+このページでは、WSL環境で Zsh + Oh My Zsh + Powerlevel10k を構築中に発生しがちなエラーとその解決方法をまとめます。
+
+---
+
+## ✅ 1. `p10k configure` が使えない
+
+### 💬 エラー内容
+```bash
+zsh: command not found: p10k
+```
+
+### 🔍 原因
+- Powerlevel10k のテーマはインストールされているが、設定ファイル `.p10k.zsh` が存在していない。
+- `.zshrc` に読み込み設定が書かれていない。
+
+### ✅ 解決手順
+```bash
+# 最新の設定ファイルを取得
+curl -o ~/.p10k.zsh https://raw.githubusercontent.com/romkatv/powerlevel10k/master/config/p10k-lean.zsh
+
+# .zshrc に以下を追記（または確認）
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# 反映
+exec zsh
+```
+
+---
+
+## ✅ 2. `ls` が使えない / `exa` エラー
+
+### 💬 エラー内容
+```bash
+zsh: command not found: exa
+```
+
+### 🔍 原因
+`.zshrc` で `ls` を `exa -l --icons` にエイリアスしているが、`exa` が未インストール。
+
+### ✅ 解決方法（ezaを代替導入）
+```bash
+sudo apt install eza -y
+
+# .zshrc を以下に変更または追記
+alias ls='eza -l --icons'
+
+# 反映
+source ~/.zshrc
+```
+
+---
+
+## ✅ 3. `bat` が見つからない
+
+### 💬 エラー内容
+```bash
+zsh: command not found: batcat
+```
+
+### 🔍 原因
+Ubuntuでは `bat` パッケージをインストールすると、コマンド名が `batcat` になる。
+
+### ✅ 解決方法
+```bash
+sudo apt install bat -y
+
+# .zshrc にエイリアス追加
+alias bat='batcat'
+
+# 反映
+source ~/.zshrc
+```
+
+---
+
+## ✅ 4. Powerlevel10k の初回設定画面が毎回出る
+
+### 💬 表示例
+```text
+If you do nothing, you will see this message again when you start zsh.
+```
+
+### ✅ 解決方法
+```zsh
+# .zshrc に以下を追加して非表示に
+POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
+
+# 反映
+source ~/.zshrc
+```
+
+---
+
+## ✅ 5. `grep` を使った `.zshrc` の内容確認が失敗する
+
+### 💬 エラー内容
+```bash
+zsh: command not found: rg
+```
+
+### 🔍 原因
+`grep` が `rg`（ripgrep）にエイリアスされていて、ripgrep が未インストール。
+
+### ✅ 解決方法
+```bash
+# 一時的に純正 grep を使う
+command grep 'p10k.zsh' ~/.zshrc
+
+# または絶対パスで
+/usr/bin/grep 'p10k.zsh' ~/.zshrc
+```
+
+---
+
+## ✅ 6. `exec zsh` や `source ~/.zshrc` が CMD で動かない
+
+### 💬 エラー内容
+```bash
+'exec' は内部コマンドまたは外部コマンド...（CMD上のメッセージ）
+```
+
+### 🔍 原因
+Windows の CMD 上で Linux シェルのコマンドを実行している。
+
+### ✅ 解決方法
+```cmd
+# 正しい手順
+wsl     ← まずWSLに入る
+exec zsh
+```
+
+---
+
+## ✅ 7. `.zshrc` の場所がわからない / Windowsから開きたい
+
+### 🔍 パスの確認
+Linux側：
+```bash
+~/.zshrc
+```
+Windowsエクスプローラーからアクセス：
+```text
+\\wsl$\Ubuntu\home\{ユーザー名}\.zshrc
+```
+
+※ `{ユーザー名}` はWSL上のLinuxユーザー名（例：komatsu）
+
+---
+
+## 🧹 便利な再読み込みコマンド
+```bash
+source ~/.zshrc   # 設定を即時反映
+exec zsh          # シェルを再起動
+```
+
+---
+
+トラブルが他にも出たら、随時ここに追記して拡張していってください！ 💪
