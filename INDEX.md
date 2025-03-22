@@ -85,8 +85,13 @@
 
 ## AI・機械学習
 - [【AI】AI駆動開発（AI‐Driven-Development）](./【AI】AI駆動開発（AI‐Driven-Development）)
+- [【AI】ChatGPT](./【AI】ChatGPT)
+- [【AI】Claude](./【AI】Claude)
+- [【AI】Codex](./【AI】Codex)
 - [【AI】Copilot](./【AI】Copilot)
 - [【AI】Cursor](./【AI】Cursor)
+- [【AI】Gemini](./【AI】Gemini)
+- [【AI】LLM（大規模言語モデル）](./【AI】LLM（大規模言語モデル）)
 - [【AI】プロンプトカテゴリ別チートシート](./【AI】プロンプトカテゴリ別チートシート)
 
 ## マネジメント & プロジェクト管理
@@ -144,6 +149,7 @@
 - [【開発ナレッジ】Ubuntuについて](./【開発ナレッジ】Ubuntuについて)
 - [【開発ナレッジ】WindowsでのZsh---Oh-My-Zsh---Powerlevel10k環境構築手順（WSL向け）](./【開発ナレッジ】WindowsでのZsh---Oh-My-Zsh---Powerlevel10k環境構築手順（WSL向け）)
 - [【開発ナレッジ】WindowsとMacのショートカットまとめ](./【開発ナレッジ】WindowsとMacのショートカットまとめ)
+- [【開発ナレッジ】YouTubeの仕組み](./【開発ナレッジ】YouTubeの仕組み)
 - [【開発ナレッジ】オレオレ証明書（自己署名証明書）](./【開発ナレッジ】オレオレ証明書（自己署名証明書）)
 - [【開発ナレッジ】ブラウザからリクエストが送られてレスポンスが返るまでのフロー](./【開発ナレッジ】ブラウザからリクエストが送られてレスポンスが返るまでのフロー)
 - [【開発ナレッジ】ブラウザからリクエストが送られてレスポンスが返るまでのフロー２](./【開発ナレッジ】ブラウザからリクエストが送られてレスポンスが返るまでのフロー２)
@@ -159,4 +165,4 @@
 - [【Docker】Kubernetes入門・実践ガイド](./【Docker】Kubernetes入門・実践ガイド)
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
 
-# Update Trigger Fri Mar 21 13:46:04 UTC 2025
+# Update Trigger Sat Mar 22 00:35:48 UTC 2025
