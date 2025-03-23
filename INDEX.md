@@ -32,6 +32,7 @@
 ## 開発フレームワーク & プログラミング
 - [【プログラミング】【Go】Go言語の環境構築(Windows-Mac)](./【プログラミング】【Go】Go言語の環境構築(Windows-Mac))
 - [【プログラミング】【Go】Go言語（Golang）](./【プログラミング】【Go】Go言語（Golang）)
+- [【プログラミング】【Kotlin】Kotlin](./【プログラミング】【Kotlin】Kotlin)
 - [【プログラミング】【Python】Djangoの概要と実装方式](./【プログラミング】【Python】Djangoの概要と実装方式)
 - [【プログラミング】【Python】Python言語について](./【プログラミング】【Python】Python言語について)
 - [【プログラミング】【TypeScript】TypeScript-チートシート](./【プログラミング】【TypeScript】TypeScript-チートシート)
@@ -45,6 +46,7 @@
 - [【プログラミング】【java】Javaを用いた決済基盤システム開発](./【プログラミング】【java】Javaを用いた決済基盤システム開発)
 - [【プログラミング】【java】Javaフレームワーク一覧と概要](./【プログラミング】【java】Javaフレームワーク一覧と概要)
 - [【プログラミング】【java】Spring-Bootで自前のアノテーションを作成する方法](./【プログラミング】【java】Spring-Bootで自前のアノテーションを作成する方法)
+- [【プログラミング】【java】Spring-Frameworkについて](./【プログラミング】【java】Spring-Frameworkについて)
 - [【プログラミング】【java】Spring-Security](./【プログラミング】【java】Spring-Security)
 - [【プログラミング】【java】SpringBootとStrutsの比較](./【プログラミング】【java】SpringBootとStrutsの比較)
 - [【プログラミング】【java】Springのレイヤー構造について](./【プログラミング】【java】Springのレイヤー構造について)
@@ -165,4 +167,4 @@
 - [【Docker】Kubernetes入門・実践ガイド](./【Docker】Kubernetes入門・実践ガイド)
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
 
-# Update Trigger Sat Mar 22 00:35:48 UTC 2025
+# Update Trigger Sun Mar 23 00:40:17 UTC 2025
