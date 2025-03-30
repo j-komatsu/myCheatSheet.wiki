@@ -21,6 +21,7 @@
 - [【クラウド】【AWS】AWS-CloudFormation](./【クラウド】【AWS】AWS-CloudFormation)
 - [【クラウド】【AWS】AWS-Elastic-Beanstalk（ビーンストーク）](./【クラウド】【AWS】AWS-Elastic-Beanstalk（ビーンストーク）)
 - [【クラウド】【AWS】AWS-Fargate](./【クラウド】【AWS】AWS-Fargate)
+- [【クラウド】【AWS】Aurora-と-通常のDB・RDS-の違いまとめ](./【クラウド】【AWS】Aurora-と-通常のDB・RDS-の違いまとめ)
 - [【クラウド】【AWS】クラウド操作チートシート（AWS編）](./【クラウド】【AWS】クラウド操作チートシート（AWS編）)
 
 ## CI/CD & DevOps
@@ -167,4 +168,4 @@
 - [【Docker】Kubernetes入門・実践ガイド](./【Docker】Kubernetes入門・実践ガイド)
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
 
-# Update Trigger Sat Mar 29 00:36:34 UTC 2025
+# Update Trigger Sun Mar 30 00:40:56 UTC 2025
