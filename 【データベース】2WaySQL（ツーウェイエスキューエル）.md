@@ -9,7 +9,8 @@
 
 ### 2WaySQLとは？
 
-2WaySQLは、通常のSQL文に特定のコメントを加えることで、アプリケーションとデータベースツールの両方で同じSQLを利用できるようにする手法です。これにより、SQLのテストやデバッグが容易になります。
+2WaySQLは、通常のSQL文に特定のコメントを加えることで、アプリケーションとデータベースツールの両方で同じSQLを利用できるようにする手法です。  
+これにより、SQLのテストやデバッグが容易になります。
 
 #### 例：基本的なSELECT文
 
@@ -76,7 +77,7 @@ graph TD;
 | **柔軟性**       | 条件分岐や繰り返しを用いた動的なSQL生成が可能。                         |
 | **可読性**       | SQLコメントを利用するため、非エンジニアでも理解しやすい。               |
 
-### 実装例
+### 実装例（JDBC）
 
 以下に、Javaアプリケーションで2WaySQLを利用する際のコード例を示します。
 
@@ -94,6 +95,35 @@ List<Employee> employees = jdbcTemplate.query(sql, params, new EmployeeRowMapper
 ```
 
 このコードでは、`employeeId`が123、`departmentId`がnullの場合、`departmentId`に関する条件はSQLに含まれません。
+
+### ORマッパーとの連携（Seasar2のS2Daoなど）
+
+2WaySQLは、Seasar2の`S2Dao`などの軽量ORマッパーと親和性が高いです。  
+SQLファイルを外部に持ち、XMLや注釈でメソッドにバインドする形で利用されます。
+
+#### DAOインターフェース例
+
+```java
+public interface EmployeeDao {
+    List<Employee> findByCondition(Integer employeeId, Integer departmentId);
+}
+```
+
+#### SQLファイル（EmployeeDao_findByCondition.sql）
+
+```sql
+SELECT * FROM EMPLOYEE
+WHERE 1=1
+/*IF employeeId != null */
+AND EMPLOYEE_ID = /*employeeId*/1
+/*END*/
+/*IF departmentId != null */
+AND DEPARTMENT_ID = /*departmentId*/10
+/*END*/
+ORDER BY EMPLOYEE_ID;
+```
+
+このように、SQLはファイルとして管理され、DAOインターフェースとの命名規則によりマッピングされます。
 
 ---
 
