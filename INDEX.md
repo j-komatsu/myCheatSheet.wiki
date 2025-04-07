@@ -96,6 +96,7 @@
 - [【AI】Copilot](./【AI】Copilot)
 - [【AI】Cursor](./【AI】Cursor)
 - [【AI】Gemini](./【AI】Gemini)
+- [【AI】GitHub-Copilot（コパイロット）をIntelliJ-IDEA／VSCodeで使う方法](./【AI】GitHub-Copilot（コパイロット）をIntelliJ-IDEA／VSCodeで使う方法)
 - [【AI】LLM（大規模言語モデル）](./【AI】LLM（大規模言語モデル）)
 - [【AI】プロンプトカテゴリ別チートシート](./【AI】プロンプトカテゴリ別チートシート)
 
@@ -166,8 +167,9 @@
 - [Datadogについて](./Datadogについて)
 - [Home](./Home)
 - [INDEX](./INDEX)
+- [IntelliJ-IDEA-入門とプラグイン活用術（Javaエンジニア向け）](./IntelliJ-IDEA-入門とプラグイン活用術（Javaエンジニア向け）)
 - [【Docker】Dockerチートシート](./【Docker】Dockerチートシート)
 - [【Docker】Kubernetes入門・実践ガイド](./【Docker】Kubernetes入門・実践ガイド)
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
 
-# Update Trigger Sun Apr  6 00:40:24 UTC 2025
+# Update Trigger Mon Apr  7 00:39:10 UTC 2025
