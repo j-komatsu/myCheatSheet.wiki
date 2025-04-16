@@ -148,6 +148,7 @@
 - [【開発ナレッジ】Eclipse-ショートカット](./【開発ナレッジ】Eclipse-ショートカット)
 - [【開発ナレッジ】IntelliJのショートカット一覧](./【開発ナレッジ】IntelliJのショートカット一覧)
 - [【開発ナレッジ】LINEの既読になるまでのフロー技術](./【開発ナレッジ】LINEの既読になるまでのフロー技術)
+- [【開発ナレッジ】MacでWindows風ショートカットを実現する方法（Karabiner‐Elements）](./【開発ナレッジ】MacでWindows風ショートカットを実現する方法（Karabiner‐Elements）)
 - [【開発ナレッジ】MacでのJava開発環境構築方法](./【開発ナレッジ】MacでのJava開発環境構築方法)
 - [【開発ナレッジ】Macのターミナルカスタマイズツール一覧](./【開発ナレッジ】Macのターミナルカスタマイズツール一覧)
 - [【開発ナレッジ】Mac開発者向けの最適なターミナル環境](./【開発ナレッジ】Mac開発者向けの最適なターミナル環境)
@@ -168,8 +169,9 @@
 - [Home](./Home)
 - [INDEX](./INDEX)
 - [IntelliJ-IDEA-入門とプラグイン活用術（Javaエンジニア向け）](./IntelliJ-IDEA-入門とプラグイン活用術（Javaエンジニア向け）)
+- [temp](./temp)
 - [【Docker】Dockerチートシート](./【Docker】Dockerチートシート)
 - [【Docker】Kubernetes入門・実践ガイド](./【Docker】Kubernetes入門・実践ガイド)
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
 
-# Update Trigger Tue Apr 15 00:38:47 UTC 2025
+# Update Trigger Wed Apr 16 00:39:00 UTC 2025
