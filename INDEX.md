@@ -174,4 +174,4 @@
 - [【Docker】Kubernetes入門・実践ガイド](./【Docker】Kubernetes入門・実践ガイド)
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
 
-# Update Trigger Sun Apr 27 00:41:43 UTC 2025
+# Update Trigger Mon Apr 28 00:40:31 UTC 2025
