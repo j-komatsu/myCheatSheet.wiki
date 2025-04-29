@@ -91,10 +91,13 @@
 ## AI・機械学習
 - [【AI】AI駆動開発（AI‐Driven-Development）](./【AI】AI駆動開発（AI‐Driven-Development）)
 - [【AI】ChatGPT](./【AI】ChatGPT)
+- [【AI】ChatGPTプロンプト20選](./【AI】ChatGPTプロンプト20選)
 - [【AI】Claude](./【AI】Claude)
+- [【AI】Cline](./【AI】Cline)
 - [【AI】Codex](./【AI】Codex)
 - [【AI】Copilot](./【AI】Copilot)
 - [【AI】Cursor](./【AI】Cursor)
+- [【AI】Devin](./【AI】Devin)
 - [【AI】Gemini](./【AI】Gemini)
 - [【AI】GitHub-Copilot（コパイロット）をIntelliJ-IDEA／VSCodeで使う方法](./【AI】GitHub-Copilot（コパイロット）をIntelliJ-IDEA／VSCodeで使う方法)
 - [【AI】LLM（大規模言語モデル）](./【AI】LLM（大規模言語モデル）)
@@ -173,5 +176,6 @@
 - [【Docker】Dockerチートシート](./【Docker】Dockerチートシート)
 - [【Docker】Kubernetes入門・実践ガイド](./【Docker】Kubernetes入門・実践ガイド)
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
+- [日本国内の大規模システム障害（2000年以降）](./日本国内の大規模システム障害（2000年以降）)
 
-# Update Trigger Tue Apr 29 00:38:48 UTC 2025
+# Update Trigger Tue Apr 29 12:08:07 UTC 2025
