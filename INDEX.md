@@ -100,6 +100,7 @@
 - [【AI】Cursor](./【AI】Cursor)
 - [【AI】Devin](./【AI】Devin)
 - [【AI】Gemini](./【AI】Gemini)
+- [【AI】Gemini-API-を無料枠で使うための設定手順（VS-Code---CLI---Cline拡張）](./【AI】Gemini-API-を無料枠で使うための設定手順（VS-Code---CLI---Cline拡張）)
 - [【AI】GitHub-Copilot（コパイロット）をIntelliJ-IDEA／VSCodeで使う方法](./【AI】GitHub-Copilot（コパイロット）をIntelliJ-IDEA／VSCodeで使う方法)
 - [【AI】LLM（大規模言語モデル）](./【AI】LLM（大規模言語モデル）)
 - [【AI】プロンプトカテゴリ別チートシート](./【AI】プロンプトカテゴリ別チートシート)
@@ -179,4 +180,4 @@
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
 - [日本国内の大規模システム障害（2000年以降）](./日本国内の大規模システム障害（2000年以降）)
 
-# Update Trigger Thu Jul  3 02:08:50 UTC 2025
+# Update Trigger Thu Jul  3 09:23:07 UTC 2025
