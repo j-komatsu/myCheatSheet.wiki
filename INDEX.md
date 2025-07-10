@@ -94,6 +94,7 @@
 - [【AI】ChatGPT](./【AI】ChatGPT)
 - [【AI】ChatGPTプロンプト20選](./【AI】ChatGPTプロンプト20選)
 - [【AI】Claude](./【AI】Claude)
+- [【AI】Claude-Code-CLI-利用ガイド（Claude-Pro加入後）](./【AI】Claude-Code-CLI-利用ガイド（Claude-Pro加入後）)
 - [【AI】Cline](./【AI】Cline)
 - [【AI】Codex](./【AI】Codex)
 - [【AI】Copilot](./【AI】Copilot)
@@ -181,4 +182,4 @@
 - [【個人事業主】インボイス制度](./【個人事業主】インボイス制度)
 - [日本国内の大規模システム障害（2000年以降）](./日本国内の大規模システム障害（2000年以降）)
 
-# Update Trigger Wed Jul  9 02:11:00 UTC 2025
+# Update Trigger Thu Jul 10 02:11:09 UTC 2025
